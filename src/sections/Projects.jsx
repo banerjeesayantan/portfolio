@@ -134,6 +134,8 @@ function StackChip({ tech, cardHovered }) {
       )}
     </span>
   );
+}
+
 function ProjectCard({ project, index, visible }) {
   const [btnLiveHovered, setBtnLiveHovered] = useState(false);
   const [btnGithubHovered, setBtnGithubHovered] = useState(false);
