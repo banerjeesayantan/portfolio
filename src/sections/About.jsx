@@ -1,4 +1,5 @@
 ﻿import React from "react";
+import { motion } from "framer-motion";
 
 import boy from "../assets/sayantan-banerjee-software-engineer-ai-backend-developer-headshot.webp";
 

@@ -1,5 +1,5 @@
 ﻿import React, { useRef, useEffect, useState } from "react";
-import { useMotionValue } from "framer-motion";
+import { motion, useMotionValue } from "framer-motion";
  
 import { FaReact } from "react-icons/fa";
 import {
