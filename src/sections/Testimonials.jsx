@@ -6,7 +6,7 @@ import m2 from "../assets/m2.PNG";
 import w1 from "../assets/w1.PNG";
 import w2 from "../assets/w2.PNG";
 
-/* â”€â”€â”€ Inline keyframes injected once â”€â”€â”€ */
+/* ——— Inline keyframes injected once ——— */
 const STYLE = `
   @import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap');
 
@@ -47,7 +47,7 @@ const STYLE = `
   }
 `;
 
-/* â”€â”€â”€ Star Rating â”€â”€â”€ */
+/* ——— Star Rating ——— */
 const StarRating = () => (
   <div className="flex gap-[3px] mb-5">
     {[...Array(5)].map((_, i) => (
@@ -62,7 +62,7 @@ const StarRating = () => (
   </div>
 );
 
-/* â”€â”€â”€ Ambient orb â”€â”€â”€ */
+/* ——— Ambient orb ——— */
 const Orb = ({ style }) => (
   <div
     className="absolute rounded-full pointer-events-none"
@@ -70,7 +70,7 @@ const Orb = ({ style }) => (
   />
 );
 
-/* â”€â”€â”€ Data â”€â”€â”€ */
+/* ——— Data ——— */
 const testimonials = [
   {
     name: "Yash Sahu",
@@ -121,7 +121,7 @@ const cornerRadius = [
   "rounded-br-3xl rounded-tr-lg rounded-bl-lg",
 ];
 
-/* â”€â”€â”€ Card â”€â”€â”€ */
+/* ——— Card ——— */
 const TestimonialCard = ({ t, i }) => (
   <motion.div
     key={t.name}
@@ -218,16 +218,16 @@ const TestimonialCard = ({ t, i }) => (
         </p>
         <p
           className="text-xs mt-0.5"
-          style={{ color: "#4A6490", fontFamily: "DM Sans, sans-serif", letterSpacing: "0.01em" }}
+          style={{ color: "#7898C8", fontFamily: "DM Sans, sans-serif", letterSpacing: "0.01em" }}
         >
-          {t.role} Â· <span style={{ color: "rgba(74,100,144,0.65)" }}>{t.company}</span>
+          {t.role} · <span style={{ color: "#7898C8" }}>{t.company}</span>
         </p>
       </div>
     </div>
   </motion.div>
 );
 
-/* â”€â”€â”€ Main Component â”€â”€â”€ */
+/* ——— Main Component ——— */
 const Testimonials = () => {
   return (
     <>
@@ -238,7 +238,7 @@ const Testimonials = () => {
         className="relative min-h-screen text-white flex flex-col items-center px-6 py-24 overflow-hidden"
         style={{ backgroundColor: "#020817" }}
       >
-        {/* â”€â”€ Background atmosphere â”€â”€ */}
+        {/* —— Background atmosphere —— */}
 
         {/* Noise texture overlay */}
         <div
@@ -281,7 +281,7 @@ const Testimonials = () => {
           }}
         />
 
-        {/* â”€â”€ Header â€” FIXED: plain large serif H2, clean subtitle, no badge box â”€â”€ */}
+        {/* —— Header — FIXED: plain large serif H2, clean subtitle, no badge box —— */}
         <motion.div
           className="relative z-10 text-center mb-16"
           initial={{ opacity: 0, y: -30 }}
@@ -307,7 +307,7 @@ const Testimonials = () => {
               fontFamily: "DM Sans, sans-serif",
               fontSize: "clamp(0.9rem, 2vw, 1.0625rem)",
               fontWeight: 300,
-              color: "#4A6490",
+              color: "#7898C8",
               letterSpacing: "-0.01em",
               margin: 0,
             }}
@@ -316,23 +316,23 @@ const Testimonials = () => {
           </p>
         </motion.div>
 
-        {/* â”€â”€ Grid â”€â”€ */}
+        {/* —— Grid —— */}
         <div className="relative z-10 grid grid-cols-1 sm:grid-cols-2 gap-3 max-w-4xl w-full">
           {testimonials.map((t, i) => (
             <TestimonialCard key={t.name} t={t} i={i} />
           ))}
         </div>
 
-        {/* â”€â”€ Bottom CTA nudge â”€â”€ */}
+        {/* —— Bottom CTA nudge —— */}
         <motion.p
           className="relative z-10 mt-14 text-xs tracking-widest uppercase"
-          style={{ color: "rgba(74,100,144,0.40)", fontFamily: "DM Sans, sans-serif" }}
+          style={{ color: "#7898C8", fontFamily: "DM Sans, sans-serif" }}
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
           transition={{ delay: 0.6, duration: 0.8 }}
           viewport={{ once: true }}
         >
-          â€” Join 200+ satisfied collaborators â€”
+          — Join 200+ satisfied collaborators —
         </motion.p>
       </section>
     </>

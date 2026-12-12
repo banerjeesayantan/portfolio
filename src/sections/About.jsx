@@ -7,7 +7,7 @@ const About = () => {
   const stats = [
     { label: "Experience", value: "5+ Years" },
     { label: "Projects", value: "50+" },
-    { label: "Specialization", value: "Backend Â· Automation Â· Arch" },
+    { label: "Specialization", value: "Backend Systems · AI Automation · Architecture" },
   ];
 
   return (
@@ -19,7 +19,7 @@ const About = () => {
       <style>{`
         @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Inter:wght@400;500;600&display=swap');
 
-        /* stat cards â€” rigid, no hover */
+        /* stat cards — rigid, no hover */
         .about-stat {
           padding: 14px 10px;
           border-radius: 10px;
@@ -189,20 +189,20 @@ const About = () => {
         }}
       />
 
-      {/* â”€â”€ MAIN GRID â”€â”€ */}
+      {/* —— MAIN GRID —— */}
       <div
         className="max-w-6xl w-full mx-auto grid md:grid-cols-2 gap-12 lg:gap-20 items-center"
         style={{ padding: "clamp(80px,10vw,120px) clamp(20px,5vw,48px)" }}
       >
 
-        {/* â•â• LEFT â€” TEXT â•â• */}
+        {/* ════ LEFT — TEXT ════ */}
         <motion.div
           initial={{ opacity: 0, x: -30 }}
           whileInView={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.6 }}
           className="flex flex-col items-center md:items-start text-center md:text-left"
         >
-          {/* BIG heading â€” centered on mobile, left on md+ */}
+          {/* BIG heading — centered on mobile, left on md+ */}
           <h2
             style={{
               fontFamily: "'Poppins', sans-serif",
@@ -236,7 +236,7 @@ const About = () => {
             Node.js, Java, Python, C++, and AI where it adds real value.
           </p>
 
-          {/* STATS â€” 3 rigid cards, no hover */}
+          {/* STATS — 3 rigid cards, no hover */}
           <div
             className="grid grid-cols-3 w-full"
             style={{
@@ -263,7 +263,7 @@ const About = () => {
           </div>
         </motion.div>
 
-        {/* â•â• RIGHT â€” IMAGE â•â• */}
+        {/* ════ RIGHT — IMAGE ════ */}
         <motion.div
           className="flex flex-col items-center md:items-center justify-center"
           initial={{ opacity: 0, scale: 0.9 }}
@@ -333,7 +333,7 @@ const About = () => {
               }}
             />
 
-            {/* vignette overlay â€” radial dark fade from edges like reference */}
+            {/* vignette overlay — radial dark fade from edges like reference */}
             <div
               className="absolute inset-0 rounded-full"
               style={{
@@ -380,7 +380,7 @@ const About = () => {
               style={{
                 fontFamily: "'Inter', sans-serif",
                 fontSize: "0.8rem",
-                color: "#4A6490",
+                color: "#7898C8",
                 marginTop: "6px",
                 letterSpacing: "0.08em",
               }}

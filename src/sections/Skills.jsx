@@ -154,7 +154,7 @@ const Skills = () => {
         Modern Applications | Modern Technologies
       </motion.p>
  
-      {/* Skills Row â€” overflow-x-hidden only, py-6 gives icons room to scale */}
+      {/* Skills Row — overflow-x-hidden only, py-6 gives icons room to scale */}
       <div className="relative w-full overflow-x-hidden overflow-y-visible py-6">
         <motion.div
           className="flex gap-8 text-6xl"

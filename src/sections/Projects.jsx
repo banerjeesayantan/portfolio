@@ -126,7 +126,7 @@ function StackChip({ tech, index, total, cardHovered }) {
             fontFamily: "'Inter', sans-serif",
             fontSize: "9px",
             fontWeight: "600",
-            color: "#4A6490",
+            color: "#7898C8",
             letterSpacing: "0.02em",
           }}
         >
@@ -198,7 +198,7 @@ function ProjectCard({ project, index, visible }) {
             fontFamily: "'Poppins', sans-serif",
             fontSize: "11px",
             fontWeight: "600",
-            color: "#4A6490",
+            color: "#7898C8",
             backdropFilter: "blur(8px)",
           }}
         >
