@@ -65,7 +65,7 @@ const Home = () => {
           50% { opacity: 1; }
         }
 
-        /* â”€â”€ Cursor â”€â”€ */
+        /* —— Cursor —— */
         .h-cursor {
           display: inline-block;
           width: 2px;
@@ -78,7 +78,7 @@ const Home = () => {
           flex-shrink: 0;
         }
 
-        /* â”€â”€ Glow blobs â”€â”€ */
+        /* —— Glow blobs —— */
         .h-glow-tl {
           position: absolute;
           top: -80px; left: -80px;
@@ -103,7 +103,7 @@ const Home = () => {
         }
 
 
-        /* â”€â”€ Eyebrow â”€â”€ */
+        /* —— Eyebrow —— */
         .h-eyebrow {
           display: flex;
           align-items: center;
@@ -132,11 +132,11 @@ const Home = () => {
           FIX: the typewriter text container gets a fixed width equal to the
           longest role string so the side lines never jump left/right as
           characters type in or out.  We use the longest string
-          "AI-Driven Application Builder" â‰ˆ 29 chars.
+          "AI-Driven Application Builder" ≈ 29 chars.
           clamp keeps it from overflowing on narrow screens.
         */
         .h-eyebrow-text-wrap {
-          /* wide enough for the longest role at max font size (~0.8rem * 29ch â‰ˆ 348px)
+          /* wide enough for the longest role at max font size (~0.8rem * 29ch ≈ 348px)
              but never wider than 70vw on small screens */
           width: min(348px, 70vw);
           flex-shrink: 0;
@@ -158,7 +158,7 @@ const Home = () => {
           min-height: 1.4em;
         }
 
-        /* â”€â”€ H1 â”€â”€ */
+        /* —— H1 —— */
         .h-h1 {
           font-family: 'Poppins', sans-serif;
           font-weight: 700;
@@ -178,7 +178,7 @@ const Home = () => {
           font-weight: 700;
         }
 
-        /* â”€â”€ Para â”€â”€ */
+        /* —— Para —— */
         .h-para {
           font-family: 'Inter', sans-serif;
           font-weight: 400;
@@ -189,7 +189,7 @@ const Home = () => {
           font-size: clamp(0.82rem, 2.2vw, 1rem);
         }
 
-        /* â”€â”€ Buttons â”€â”€ */
+        /* —— Buttons —— */
         .h-btn-row {
           display: flex;
           flex-direction: column;
@@ -250,7 +250,7 @@ const Home = () => {
           transform: translateY(1px) scale(0.985);
         }
 
-        /* â”€â”€ Laptop and above: side-by-side, auto width â”€â”€ */
+        /* —— Laptop and above: side-by-side, auto width —— */
         @media (min-width: 1024px) {
           .h-btn-row {
             flex-direction: row;
@@ -267,7 +267,7 @@ const Home = () => {
           }
         }
 
-        /* â”€â”€ Rating â”€â”€ */
+        /* —— Rating —— */
         .h-rating-wrap {
           display: flex;
           flex-direction: column;
@@ -316,16 +316,16 @@ const Home = () => {
         .h-rating-label {
           font-family: 'Inter', sans-serif;
           font-size: clamp(0.7rem, 1.6vw, 0.8rem);
-          color: #4A6490;
+          color: #7898C8;
           letter-spacing: 0.04em;
         }
 
-        /* â”€â”€ Ultra-wide cap â”€â”€ */
+        /* —— Ultra-wide cap —— */
         @media (min-width: 1920px) {
           .h-inner { max-width: 800px !important; }
         }
 
-        /* â”€â”€ Laptop only: nudge content down to clear navbar gap â”€â”€ */
+        /* —— Laptop only: nudge content down to clear navbar gap —— */
         @media (min-width: 1024px) {
           .h-inner {
             margin-top: 60px;
@@ -342,7 +342,7 @@ const Home = () => {
         <div className="h-glow-br" />
       </div>
 
-      {/* â”€â”€ Main content â”€â”€ */}
+      {/* —— Main content —— */}
       <div className="relative z-10 min-h-screen flex items-center justify-center px-4 sm:px-8 lg:px-16">
         <div
           className="h-inner text-center w-full"
@@ -427,7 +427,7 @@ const Home = () => {
             <div className="h-stars-row">
               <div className="h-stars">
                 {[1, 2, 3, 4, 5].map((s) => (
-                  <span key={s} aria-hidden="true">{"\\u2605"}</span>
+                  <span key={s} aria-hidden="true">★</span>
                 ))}
               </div>
               <span className="h-rating-label">4.5 Client Rating</span>
