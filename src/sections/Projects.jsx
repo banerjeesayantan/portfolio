@@ -5,7 +5,8 @@ const projects = [
     id: 1,
     image: "https://github.com/user-attachments/assets/e7e7c519-5596-41a7-888a-401c58bcdfd7",
     title: "DeltaFlow",
-    description: "",
+    description:
+      "A visual workflow automation platform for connecting triggers, AI models, APIs, and team notifications. Build workflows on a canvas, run them in the background, and inspect execution history.",
     live: "https://deltaflow-git-main-banerjeesayantans-projects.vercel.app",
     github: "https://github.com/banerjeesayantan/deltaflow",
     stack: ["Next.js", "React", "TypeScript", "React Flow", "PostgreSQL", "Prisma", "Inngest"],
@@ -14,7 +15,8 @@ const projects = [
     id: 2,
     image: "https://raw.githubusercontent.com/banerjeesayantan/agentbridge-ai/main/assets/demo/MainPage.jpg",
     title: "AgentBridge",
-    description: "",
+    description:
+      "A multi-tenant AI customer-support platform with an embeddable chat widget, knowledge-grounded RAG answers, human escalation, voice support, and organization-level billing and controls.",
     live: "https://agentbridge-ai-git-main-banerjeesayantans-projects.vercel.app",
     github: "https://github.com/banerjeesayantan/agentbridge-ai",
     stack: ["Next.js", "React", "TypeScript", "Convex", "Clerk", "RAG", "Vapi"],
