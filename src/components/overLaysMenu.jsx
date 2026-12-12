@@ -57,7 +57,7 @@ const OverLaysMenu = ({ isOpen, onClose }) => {
                 className="text-white text-2xl"
               >
                 <a
-                  href={`#${item.toLowerCase()}`}
+                  href={item === "Home" ? "#hero" : `#${item.toLowerCase()}`}
                   onClick={onClose}
                   className="hover:text-gray-300 transition"
                 >
