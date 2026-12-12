@@ -4,9 +4,8 @@ const projects = [
   {
     id: 1,
     image: "https://github.com/user-attachments/assets/e7e7c519-5596-41a7-888a-401c58bcdfd7",
-    title: "DeltaFlow — AI Workflow Automation",
-    description:
-      "A visual workflow automation platform for connecting triggers, AI models, APIs, and team notifications. Build workflows on a canvas, run them in the background, and inspect execution history.",
+    title: "DeltaFlow",
+    description: "",
     live: "https://deltaflow-git-main-banerjeesayantans-projects.vercel.app",
     github: "https://github.com/banerjeesayantan/deltaflow",
     stack: ["Next.js", "React", "TypeScript", "React Flow", "PostgreSQL", "Prisma", "Inngest"],
@@ -14,9 +13,8 @@ const projects = [
   {
     id: 2,
     image: "https://raw.githubusercontent.com/banerjeesayantan/agentbridge-ai/main/assets/demo/MainPage.jpg",
-    title: "AgentBridge AI — Customer Support Platform",
-    description:
-      "A multi-tenant AI customer-support platform with an embeddable chat widget, knowledge-grounded RAG answers, human escalation, voice support, and organization-level billing and controls.",
+    title: "AgentBridge",
+    description: "",
     live: "https://agentbridge-ai-git-main-banerjeesayantans-projects.vercel.app",
     github: "https://github.com/banerjeesayantan/agentbridge-ai",
     stack: ["Next.js", "React", "TypeScript", "Convex", "Clerk", "RAG", "Vapi"],
@@ -60,7 +58,14 @@ const DEVICONS = {
   "GLSL":         "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/opengl/opengl-original.svg",
   "WebGL":        "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/opengl/opengl-original.svg",
   "Stream":       "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg",
-  "Clerk":        "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg",
+  "Clerk":        "https://cdn.simpleicons.org/clerk",
+  "React Flow":   "https://cdn.simpleicons.org/reactflow",
+  "PostgreSQL":   "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg",
+  "Prisma":       "https://cdn.simpleicons.org/prisma",
+  "Inngest":      "https://cdn.simpleicons.org/inngest",
+  "Convex":       "https://cdn.simpleicons.org/convex",
+  "RAG":          null,
+  "Vapi":         "https://cdn.simpleicons.org/vapi",
 };
 
 const GitHubIcon = () => (
@@ -85,55 +90,50 @@ function StackChip({ tech, cardHovered }) {
   return (
     <span
       title={tech}
+      aria-label={tech}
       style={{
+        width: "42px",
+        height: "42px",
+        boxSizing: "border-box",
         display: "inline-flex",
         alignItems: "center",
-        gap: "7px",
-        padding: "7px 10px",
-        borderRadius: "999px",
-        background: cardHovered ? "rgba(24,119,242,0.12)" : "rgba(11,22,40,0.88)",
-        border: `1px solid ${cardHovered ? "rgba(59,158,255,0.34)" : "rgba(59,158,255,0.18)"}`,
-        color: "#B8CDED",
-        fontFamily: "'Inter', sans-serif",
-        fontSize: "11px",
-        fontWeight: "500",
-        lineHeight: 1.2,
-        whiteSpace: "nowrap",
+        justifyContent: "center",
+        padding: "9px",
+        borderRadius: "12px",
+        background: cardHovered ? "rgba(24,119,242,0.16)" : "rgba(11,22,40,0.88)",
+        border: `1px solid ${cardHovered ? "rgba(59,158,255,0.38)" : "rgba(59,158,255,0.2)"}`,
+        transition: "background 0.25s ease, border-color 0.25s ease, transform 0.25s ease",
+        transform: cardHovered ? "translateY(-2px)" : "translateY(0)",
       }}
     >
       {iconSrc && !imgError ? (
         <img
           src={iconSrc}
-          alt=""
-          aria-hidden="true"
+          alt={tech}
           onError={() => setImgError(true)}
-          style={{ width: "15px", height: "15px", objectFit: "contain", flexShrink: 0 }}
+          style={{ width: "100%", height: "100%", objectFit: "contain" }}
         />
       ) : (
         <span
           aria-hidden="true"
           style={{
-            width: "15px",
-            height: "15px",
-            borderRadius: "50%",
+            width: "100%",
+            height: "100%",
+            borderRadius: "7px",
             display: "inline-flex",
             alignItems: "center",
             justifyContent: "center",
             background: "rgba(59,158,255,0.16)",
             color: "#8FC4FF",
-            fontSize: "8px",
+            fontSize: "11px",
             fontWeight: "700",
-            flexShrink: 0,
           }}
         >
           {tech.slice(0, 2).toUpperCase()}
         </span>
       )}
-      {tech}
     </span>
   );
-}
-
 function ProjectCard({ project, index, visible }) {
   const [btnLiveHovered, setBtnLiveHovered] = useState(false);
   const [btnGithubHovered, setBtnGithubHovered] = useState(false);
@@ -221,20 +221,21 @@ function ProjectCard({ project, index, visible }) {
           {project.title}
         </h3>
 
-        {/* Description — Inter Regular per PRD */}
-        <p
-          style={{
-            fontFamily: "'Inter', sans-serif",
-            fontWeight: "400",
-            fontSize: "13px",
-            color: "#7898C8",
-            lineHeight: "1.7",
-            margin: 0,
-            flex: 1,
-          }}
-        >
-          {project.description}
-        </p>
+        {project.description && (
+          <p
+            style={{
+              fontFamily: "'Inter', sans-serif",
+              fontWeight: "400",
+              fontSize: "13px",
+              color: "#7898C8",
+              lineHeight: "1.7",
+              margin: 0,
+              flex: 1,
+            }}
+          >
+            {project.description}
+          </p>
+        )}
 
         {/* Tech Stack — icon only, stacked circles */}
         <div
@@ -243,7 +244,7 @@ function ProjectCard({ project, index, visible }) {
             display: "flex",
             alignItems: "center",
             flexWrap: "wrap",
-            gap: "8px",
+            gap: "10px",
             marginTop: "10px",
             minHeight: "42px",
           }}
