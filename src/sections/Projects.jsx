@@ -3,7 +3,7 @@ import { useState, useEffect, useRef } from "react";
 const projects = [
   {
     id: 1,
-    image: "https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?w=800&q=80",
+    image: "https://github.com/user-attachments/assets/e7e7c519-5596-41a7-888a-401c58bcdfd7",
     title: "DeltaFlow — AI Workflow Automation",
     description:
       "A visual workflow automation platform for connecting triggers, AI models, APIs, and team notifications. Build workflows on a canvas, run them in the background, and inspect execution history.",
@@ -13,7 +13,7 @@ const projects = [
   },
   {
     id: 2,
-    image: "https://images.unsplash.com/photo-1558655146-9f40138edfeb?w=800&q=80",
+    image: "https://raw.githubusercontent.com/banerjeesayantan/agentbridge-ai/main/assets/demo/MainPage.jpg",
     title: "AgentBridge AI — Customer Support Platform",
     description:
       "A multi-tenant AI customer-support platform with an embeddable chat widget, knowledge-grounded RAG answers, human escalation, voice support, and organization-level billing and controls.",
