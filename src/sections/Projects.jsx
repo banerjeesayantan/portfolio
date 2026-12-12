@@ -91,7 +91,6 @@ function StackChip({ tech, cardHovered, index }) {
 
   return (
     <span
-      title={tech}
       aria-label={tech}
       style={{
         width: "42px",
