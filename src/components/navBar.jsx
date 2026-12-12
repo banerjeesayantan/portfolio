@@ -10,9 +10,9 @@ const NavBar = () => {
   const lastScrollY = useRef(0);
   const timerId = useRef(null);
 
-  // Show navbar whenever #home section is in view
+  // Show navbar whenever the home/hero section is in view
   useEffect(() => {
-    const homeSection = document.querySelector("#home");
+    const homeSection = document.querySelector("#hero");
 
     const observer = new IntersectionObserver(
       ([entry]) => {
