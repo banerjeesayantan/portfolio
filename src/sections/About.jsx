@@ -7,7 +7,7 @@ const About = () => {
   const stats = [
     { label: "Experience", value: "5+ Years" },
     { label: "Projects", value: "50+" },
-    { label: "Specialization", value: "Backend Â· Automation Â· Arch" },
+    { label: "Specialization", value: "Backend Systems · AI Automation · Architecture" },
   ];
 
   return (
