@@ -82,10 +82,12 @@ const ExternalIcon = () => (
   </svg>
 );
 
-// Fallback initials badge when icon fails to load
-function StackChip({ tech, cardHovered }) {
+// Technology logos only — no visible technology-name labels
+function StackChip({ tech, cardHovered, index }) {
   const [imgError, setImgError] = useState(false);
   const iconSrc = DEVICONS[tech];
+
+  if (!iconSrc || imgError) return null;
 
   return (
     <span
@@ -100,38 +102,21 @@ function StackChip({ tech, cardHovered }) {
         justifyContent: "center",
         padding: "9px",
         borderRadius: "12px",
+        marginLeft: index === 0 ? "0" : "-9px",
+        position: "relative",
+        zIndex: index + 1,
         background: cardHovered ? "rgba(24,119,242,0.16)" : "rgba(11,22,40,0.88)",
         border: `1px solid ${cardHovered ? "rgba(59,158,255,0.38)" : "rgba(59,158,255,0.2)"}`,
         transition: "background 0.25s ease, border-color 0.25s ease, transform 0.25s ease",
         transform: cardHovered ? "translateY(-2px)" : "translateY(0)",
       }}
     >
-      {iconSrc && !imgError ? (
-        <img
-          src={iconSrc}
-          alt={tech}
-          onError={() => setImgError(true)}
-          style={{ width: "100%", height: "100%", objectFit: "contain" }}
-        />
-      ) : (
-        <span
-          aria-hidden="true"
-          style={{
-            width: "100%",
-            height: "100%",
-            borderRadius: "7px",
-            display: "inline-flex",
-            alignItems: "center",
-            justifyContent: "center",
-            background: "rgba(59,158,255,0.16)",
-            color: "#8FC4FF",
-            fontSize: "11px",
-            fontWeight: "700",
-          }}
-        >
-          {tech.slice(0, 2).toUpperCase()}
-        </span>
-      )}
+      <img
+        src={iconSrc}
+        alt={tech}
+        onError={() => setImgError(true)}
+        style={{ width: "100%", height: "100%", objectFit: "contain" }}
+      />
     </span>
   );
 }
@@ -246,13 +231,13 @@ function ProjectCard({ project, index, visible }) {
             display: "flex",
             alignItems: "center",
             flexWrap: "wrap",
-            gap: "10px",
+            gap: "0",
             marginTop: "10px",
             minHeight: "42px",
           }}
         >
-          {project.stack.map((tech) => (
-            <StackChip key={tech} tech={tech} cardHovered={cardHovered} />
+          {project.stack.map((tech, techIndex) => (
+            <StackChip key={tech} tech={tech} index={techIndex} cardHovered={cardHovered} />
           ))}
         </div>
 
