@@ -1,6 +1,6 @@
 import { useState }       from 'react';
 
-import Navbar             from "./components/Navbar";
+import Navbar             from "./components/navBar.jsx";
 import Home               from './sections/Home';
 import About              from './sections/About';
 import Skills             from './sections/Skills';
