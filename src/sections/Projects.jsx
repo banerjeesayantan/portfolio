@@ -78,62 +78,59 @@ const ExternalIcon = () => (
 );
 
 // Fallback initials badge when icon fails to load
-function StackChip({ tech, index, total, cardHovered }) {
+function StackChip({ tech, cardHovered }) {
   const [imgError, setImgError] = useState(false);
   const iconSrc = DEVICONS[tech];
 
   return (
-    <div
+    <span
       title={tech}
       style={{
-        width: "38px",
-        height: "38px",
-        borderRadius: "999px",
-        background: cardHovered ? "rgba(9,20,46,0.90)" : "rgba(11,22,40,0.72)",
-        border: `1.5px solid ${cardHovered ? "rgba(24,119,242,0.28)" : "rgba(59,158,255,0.12)"}`,
-        display: "flex",
+        display: "inline-flex",
         alignItems: "center",
-        justifyContent: "center",
-        flexShrink: 0,
-        marginLeft: index === 0 ? "0" : "-10px",
-        zIndex: total - index,
-        position: "relative",
-        boxShadow: cardHovered
-          ? "0 4px 16px rgba(24,119,242,0.10)"
-          : "0 2px 8px rgba(0,0,0,0.3)",
-        transition: "all 0.3s cubic-bezier(0.4,0,0.2,1)",
-        overflow: "hidden",
+        gap: "7px",
+        padding: "7px 10px",
+        borderRadius: "999px",
+        background: cardHovered ? "rgba(24,119,242,0.12)" : "rgba(11,22,40,0.88)",
+        border: `1px solid ${cardHovered ? "rgba(59,158,255,0.34)" : "rgba(59,158,255,0.18)"}`,
+        color: "#B8CDED",
+        fontFamily: "'Inter', sans-serif",
+        fontSize: "11px",
+        fontWeight: "500",
+        lineHeight: 1.2,
+        whiteSpace: "nowrap",
       }}
     >
       {iconSrc && !imgError ? (
         <img
           src={iconSrc}
-          alt={tech}
+          alt=""
+          aria-hidden="true"
           onError={() => setImgError(true)}
-          style={{
-            width: "20px",
-            height: "20px",
-            objectFit: "contain",
-            filter: cardHovered
-              ? "brightness(1) grayscale(0)"
-              : "brightness(0.8) grayscale(0.15)",
-            transition: "filter 0.3s ease",
-          }}
+          style={{ width: "15px", height: "15px", objectFit: "contain", flexShrink: 0 }}
         />
       ) : (
         <span
+          aria-hidden="true"
           style={{
-            fontFamily: "'Inter', sans-serif",
-            fontSize: "9px",
-            fontWeight: "600",
-            color: "#7898C8",
-            letterSpacing: "0.02em",
+            width: "15px",
+            height: "15px",
+            borderRadius: "50%",
+            display: "inline-flex",
+            alignItems: "center",
+            justifyContent: "center",
+            background: "rgba(59,158,255,0.16)",
+            color: "#8FC4FF",
+            fontSize: "8px",
+            fontWeight: "700",
+            flexShrink: 0,
           }}
         >
           {tech.slice(0, 2).toUpperCase()}
         </span>
       )}
-    </div>
+      {tech}
+    </span>
   );
 }
 
@@ -241,22 +238,18 @@ function ProjectCard({ project, index, visible }) {
 
         {/* Tech Stack — icon only, stacked circles */}
         <div
+          aria-label="Technologies used"
           style={{
             display: "flex",
             alignItems: "center",
+            flexWrap: "wrap",
+            gap: "8px",
             marginTop: "10px",
-            paddingLeft: "6px",
             minHeight: "42px",
           }}
         >
-          {project.stack.map((tech, i) => (
-            <StackChip
-              key={tech}
-              tech={tech}
-              index={i}
-              total={project.stack.length}
-              cardHovered={cardHovered}
-            />
+          {project.stack.map((tech) => (
+            <StackChip key={tech} tech={tech} cardHovered={cardHovered} />
           ))}
         </div>
 
