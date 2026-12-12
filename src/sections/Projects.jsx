@@ -4,22 +4,22 @@ const projects = [
   {
     id: 1,
     image: "https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?w=800&q=80",
-    title: "LarIding — SaaS Landing Page",
+    title: "DeltaFlow — AI Workflow Automation",
     description:
-      "A high-converting SaaS landing page built with modern design principles. Focused on clarity, conversion, and brand trust through clean layouts and strategic CTAs.",
-    live: "https://example.com",
-    github: "https://github.com",
-    stack: ["React", "Tailwind", "Framer", "Vite", "Vercel"],
+      "A visual workflow automation platform for connecting triggers, AI models, APIs, and team notifications. Build workflows on a canvas, run them in the background, and inspect execution history.",
+    live: "https://deltaflow-git-main-banerjeesayantans-projects.vercel.app",
+    github: "https://github.com/banerjeesayantan/deltaflow",
+    stack: ["Next.js", "React", "TypeScript", "React Flow", "PostgreSQL", "Prisma", "Inngest"],
   },
   {
     id: 2,
     image: "https://images.unsplash.com/photo-1558655146-9f40138edfeb?w=800&q=80",
-    title: "Soon Pace — Fashion App",
+    title: "AgentBridge AI — Customer Support Platform",
     description:
-      "A sleek mobile-first fashion e-commerce application. Features intuitive browsing, curated collections, and seamless checkout experience for modern shoppers.",
-    live: "https://example.com",
-    github: "https://github.com",
-    stack: ["React Native", "TypeScript", "Redux", "Node.js", "MongoDB"],
+      "A multi-tenant AI customer-support platform with an embeddable chat widget, knowledge-grounded RAG answers, human escalation, voice support, and organization-level billing and controls.",
+    live: "https://agentbridge-ai-git-main-banerjeesayantans-projects.vercel.app",
+    github: "https://github.com/banerjeesayantan/agentbridge-ai",
+    stack: ["Next.js", "React", "TypeScript", "Convex", "Clerk", "RAG", "Vapi"],
   },
   {
     id: 3,
