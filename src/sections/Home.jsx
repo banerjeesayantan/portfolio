@@ -426,13 +426,9 @@ const Home = () => {
             {/* Stars + label */}
             <div className="h-stars-row">
               <div className="h-stars">
-                {[1, 2, 3, 4].map((s) => (
-                  <span key={s}>â˜…</span>
+                {[1, 2, 3, 4, 5].map((s) => (
+                  <span key={s} aria-hidden="true">{"\\u2605"}</span>
                 ))}
-                <span className="h-star-half">
-                  <span className="h-star-bg">â˜…</span>
-                  <span className="h-star-fg">â˜…</span>
-                </span>
               </div>
               <span className="h-rating-label">4.5 Client Rating</span>
             </div>
