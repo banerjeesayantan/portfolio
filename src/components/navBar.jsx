@@ -75,10 +75,11 @@ const NavBar = () => {
       >
         {/* Left - Logo */}
         <div className="flex items-center space-x-2">
-          <img src={Logo} alt="Logo" className="h-10 w-auto" />
-          <span className="text-2xl font-bold text-white hidden sm:block">
-            Banerjee
-          </span>
+          <img
+            src={Logo}
+            alt="Sayantan Banerjee logo"
+            className="h-12 w-auto object-contain"
+          />
         </div>
 
         {/* Center - Menu Button */}

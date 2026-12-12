@@ -1,4 +1,5 @@
 import { useEffect, useRef } from "react";
+import Logo from "../assets/Logo.png";
 
 const Footer = () => {
   const ctaRef = useRef(null);
@@ -354,8 +355,11 @@ const Footer = () => {
             {/* Brand */}
             <div className="footer-brand">
               <div className="footer-logo-wrap">
-                <div className="footer-logo-mark">S</div>
-                <span className="footer-logo-name">Sayantan</span>
+                <img
+                  src={Logo}
+                  alt="Sayantan Banerjee logo"
+                  className="h-16 w-auto max-w-[220px] object-contain"
+                />
               </div>
               <p className="footer-brand-desc">
                 Backend engineer & AI systems architect building scalable,
