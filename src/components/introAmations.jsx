@@ -1,23 +1,23 @@
-﻿import React, { useEffect, useMemo, useState } from "react";
-import { AnimatePresence } from "framer-motion";
+import React, { useEffect, useMemo, useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
 
 const IntroAmations = ({ onFinish }) => {
 
   const greetings = useMemo(() => [
     "Hello",
-    "à¤¨à¤®à¤¸à¥à¤¤à¥‡",
+    "नमस्ते",
     "Hola",
     "Bonjour",
     "Ciao",
-    "OlÃ¡",
-    "×©×œ×•×",
-    "Ð—Ð´Ñ€Ð°Ð²ÑÑ‚Ð²ÑƒÐ¹Ñ‚Ðµ",
+    "Olá",
+    "שלום",
+    "Здравствуйте",
     "Merhaba",
-    "Î“ÎµÎ¹Î¬",
+    "Γειά",
     "Hej",
-    "Ø§Ù„Ø³Ù„Ø§Ù… Ø¹Ù„ÙŠÙƒÙ…",
-    "ä½ å¥½",
-    "ã“ã‚“ã«ã¡ã¯"
+    "السلام عليكم",
+    "你好",
+    "こんにちは"
   ], []);
 
   const [Index, setIndex] = useState(0);
@@ -31,7 +31,7 @@ const IntroAmations = ({ onFinish }) => {
 
       return () => clearInterval(id);
     } else {
-      // Was 1000ms â€” cut to 300ms so exit starts immediately after last greeting
+      // Was 1000ms — cut to 300ms so exit starts immediately after last greeting
       const t = setTimeout(() => setVisible(false), 300);
       return () => clearTimeout(t);
     }
@@ -52,7 +52,7 @@ const IntroAmations = ({ onFinish }) => {
           exit={{
             y: "-100%",
             transition: {
-              // Was 1.2s â€” cut to 0.65s, still smooth but snappy
+              // Was 1.2s — cut to 0.65s, still smooth but snappy
               duration: 0.65,
               ease: [0.22, 1, 0.37, 1],
             },
