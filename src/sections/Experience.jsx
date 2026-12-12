@@ -108,7 +108,7 @@ const styles = `
   }
 
   .exp-sub {
-    color: #4A6490;
+    color: #7898C8;
     font-size: 0.95rem;
     margin-bottom: 48px;
     line-height: 1.6;
@@ -203,7 +203,7 @@ const styles = `
   }
 
   .card-id {
-    color: #4A6490;
+    color: #7898C8;
     font-size: 10px;
     margin-bottom: 10px;
   }
