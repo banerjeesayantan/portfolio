@@ -258,7 +258,7 @@ const About = () => {
               View My Work
             </a>
             <a href="#contact" className="abt-btn-s">
-              Hire Me â†—
+              Hire Me ↗
             </a>
           </div>
         </motion.div>
@@ -385,7 +385,7 @@ const About = () => {
                 letterSpacing: "0.08em",
               }}
             >
-              Full Stack Engineer &nbsp;Â·&nbsp; AI Specialist
+              AI Architect &nbsp;·&nbsp; Forward Deployed Engineer
             </p>
           </div>
         </motion.div>
