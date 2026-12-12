@@ -196,7 +196,7 @@ const Footer = () => {
 
         .footer-brand-desc {
           font-size: 0.85rem;
-          color: #4A6490;
+          color: #7898C8;
           line-height: 1.65;
           max-width: 260px;
         }
@@ -260,7 +260,7 @@ const Footer = () => {
 
         .footer-copyright {
           font-size: 0.78rem;
-          color: #4A6490;
+          color: #7898C8;
           font-family: 'Inter', sans-serif;
         }
 
@@ -273,7 +273,7 @@ const Footer = () => {
           align-items: center;
           gap: 0.45rem;
           font-size: 0.75rem;
-          color: #4A6490;
+          color: #7898C8;
           font-family: 'Inter', sans-serif;
         }
 
