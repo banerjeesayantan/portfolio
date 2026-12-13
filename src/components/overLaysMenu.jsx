@@ -58,17 +58,7 @@ const OverLaysMenu = ({ isOpen, onClose }) => {
               >
                 <a
                   href={item === "Home" ? "#hero" : `#${item.toLowerCase()}`}
-                  onClick={(event) => {
-                    onClose();
-                    if (item === "Home") {
-                      event.preventDefault();
-                      document.querySelector("#hero")?.scrollIntoView({
-                        behavior: "smooth",
-                        block: "start",
-                      });
-                      window.history.replaceState(null, "", "#hero");
-                    }
-                  }}
+                  onClick={onClose}
                   className="hover:text-gray-300 transition"
                 >
                   {item}
