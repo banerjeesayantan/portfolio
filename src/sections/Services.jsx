@@ -74,7 +74,7 @@ const Services = () => {
           box-shadow: 0 18px 42px rgba(0, 0, 0, .16), 0 0 24px rgba(24,119,242,.06);
         }
         .services-premium .service-description {
-          min-height: 84px;
+          min-height: 56px;
         }
         .services-premium .service-number {
           color: #6FAFEF;
@@ -144,7 +144,7 @@ const Services = () => {
 
               <a
                 href="#contact"
-                className="mt-6 inline-flex w-fit items-center gap-3 pt-0 text-sm font-semibold"
+                className="mt-3 inline-flex w-fit items-center gap-3 pt-0 text-sm font-semibold"
                 style={{ color: "#65B4FF", fontFamily: "'Inter', sans-serif" }}
               >
                 Try Now <span className="service-arrow text-lg" aria-hidden="true">↗</span>
