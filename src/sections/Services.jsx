@@ -53,11 +53,15 @@ const Services = () => {
       style={{ backgroundColor: "#09142E" }}
     >
       <style>{`
+        .services-premium .service-grid {
+          grid-auto-rows: minmax(260px, 1fr);
+        }
         .services-premium .service-card {
           position: relative;
           display: flex;
           flex-direction: column;
-          min-height: 278px;
+          height: 100%;
+          min-height: 260px;
           overflow: hidden;
           border: 1px solid rgba(120, 164, 226, .16);
           border-radius: 18px;
@@ -68,6 +72,9 @@ const Services = () => {
           transform: translateY(-5px);
           border-color: rgba(92, 169, 255, .52);
           box-shadow: 0 18px 42px rgba(0, 0, 0, .16), 0 0 24px rgba(24,119,242,.06);
+        }
+        .services-premium .service-description {
+          min-height: 84px;
         }
         .services-premium .service-number {
           color: #6FAFEF;
@@ -109,7 +116,7 @@ const Services = () => {
           </h2>
         </motion.header>
 
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5">
+        <div className="service-grid grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5">
           {services.map((service, index) => (
             <motion.article
               key={service.number}
@@ -129,7 +136,7 @@ const Services = () => {
                 {service.title}
               </h3>
               <p
-                className="mt-4 max-w-lg text-sm leading-7"
+                className="service-description mt-3 max-w-lg text-sm leading-7"
                 style={{ color: "#9BB2D2", fontFamily: "'Inter', sans-serif" }}
               >
                 {service.description}
@@ -137,7 +144,7 @@ const Services = () => {
 
               <a
                 href="#contact"
-                className="mt-auto inline-flex w-fit items-center gap-3 pt-9 text-sm font-semibold"
+                className="mt-6 inline-flex w-fit items-center gap-3 pt-0 text-sm font-semibold"
                 style={{ color: "#65B4FF", fontFamily: "'Inter', sans-serif" }}
               >
                 Try Now <span className="service-arrow text-lg" aria-hidden="true">↗</span>
