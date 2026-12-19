@@ -36,13 +36,13 @@ const Services = () => (
   >
     <div className="mx-auto max-w-6xl">
       <motion.header
-        className="mb-12 grid grid-cols-1 items-end gap-6 sm:mb-16 md:grid-cols-2 md:gap-10"
+        className="mb-12 flex flex-col items-center text-center sm:mb-16"
         initial={{ opacity: 0, y: 18 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.25 }}
         transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
       >
-        <div>
+        <div className="flex flex-col items-center text-center">
           <p
             className="mb-4 text-xs font-semibold uppercase tracking-[0.18em]"
             style={{ color: "#3B9EFF", fontFamily: "'Inter', sans-serif" }}
