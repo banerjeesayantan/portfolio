@@ -7,28 +7,24 @@ const services = [
     title: "AI Agents & Automation",
     description:
       "Intelligent agents and automation that handle repetitive tasks, support customers and streamline business workflows.",
-    tag: "INTELLIGENT SYSTEMS",
   },
   {
     number: "02",
     title: "Web & Mobile Development",
     description:
       "Modern websites, full-stack applications and mobile experiences designed around your users and business goals.",
-    tag: "DIGITAL EXPERIENCES",
   },
   {
     number: "03",
     title: "Backend, API & Cloud Engineering",
     description:
       "Secure, scalable backend systems, APIs and cloud infrastructure built for reliable performance.",
-    tag: "SCALABLE INFRASTRUCTURE",
   },
   {
     number: "04",
     title: "Custom Product Development",
     description:
       "Purpose-built software and digital products that turn your ideas and business requirements into working solutions.",
-    tag: "IDEA TO PRODUCT",
   },
 ];
 
@@ -40,13 +36,13 @@ const Services = () => {
   const reduceMotion = useReducedMotion();
 
   const reveal = (delay = 0) => ({
-    initial: reduceMotion ? false : { opacity: 0, y: 34, filter: "blur(7px)" },
+    initial: reduceMotion ? false : { opacity: 0, y: 28 },
     animate: isInView
-      ? { opacity: 1, y: 0, filter: "blur(0px)" }
-      : { opacity: 0, y: -22, filter: "blur(5px)" },
+      ? { opacity: 1, y: 0 }
+      : { opacity: 0, y: -16 },
     transition: reduceMotion
       ? { duration: 0 }
-      : { duration: 0.65, delay: isInView ? delay : 0, ease },
+      : { duration: 0.6, delay: isInView ? delay : 0, ease },
   });
 
   return (
@@ -54,78 +50,42 @@ const Services = () => {
       id="services"
       ref={sectionRef}
       className="services-premium relative isolate w-full overflow-hidden px-5 py-24 text-white sm:px-8 sm:py-28 lg:py-32"
-      style={{ backgroundColor: "#060F23" }}
+      style={{ backgroundColor: "#09142E" }}
     >
       <style>{`
-        .services-premium .services-glow {
-          position: absolute;
-          pointer-events: none;
-          border-radius: 9999px;
-          filter: blur(90px);
-          opacity: .5;
-        }
         .services-premium .service-card {
           position: relative;
-          isolation: isolate;
+          display: flex;
+          flex-direction: column;
+          min-height: 278px;
           overflow: hidden;
-          border: 1px solid rgba(120, 164, 226, .13);
-          background: linear-gradient(145deg, rgba(13, 31, 59, .92), rgba(8, 22, 44, .96));
-          box-shadow: 0 16px 48px rgba(0, 0, 0, .12), inset 0 1px 0 rgba(255,255,255,.035);
-          transition: transform .45s cubic-bezier(.22,1,.36,1), border-color .35s ease, box-shadow .4s ease, background .4s ease;
-        }
-        .services-premium .service-card::before {
-          content: "";
-          position: absolute;
-          z-index: -1;
-          inset: 0;
-          opacity: 0;
-          background: radial-gradient(420px circle at var(--pointer-x, 50%) var(--pointer-y, 0%), rgba(59,158,255,.14), transparent 58%);
-          transition: opacity .4s ease;
-        }
-        .services-premium .service-card::after {
-          content: "";
-          position: absolute;
-          top: 0;
-          left: 8%;
-          right: 8%;
-          height: 1px;
-          background: linear-gradient(90deg, transparent, rgba(59,158,255,.65), rgba(139,92,246,.5), transparent);
-          opacity: .55;
+          border: 1px solid rgba(120, 164, 226, .16);
+          border-radius: 18px;
+          background: transparent;
+          transition: transform .35s cubic-bezier(.22,1,.36,1), border-color .3s ease, box-shadow .35s ease;
         }
         .services-premium .service-card:hover {
-          transform: translateY(-7px);
-          border-color: rgba(74, 160, 255, .38);
-          box-shadow: 0 24px 64px rgba(0, 0, 0, .24), 0 0 36px rgba(24,119,242,.09), inset 0 1px 0 rgba(255,255,255,.06);
-          background: linear-gradient(145deg, rgba(16, 39, 73, .98), rgba(9, 25, 50, .98));
+          transform: translateY(-5px);
+          border-color: rgba(92, 169, 255, .52);
+          box-shadow: 0 18px 42px rgba(0, 0, 0, .16), 0 0 24px rgba(24,119,242,.06);
         }
-        .services-premium .service-card:hover::before { opacity: 1; }
         .services-premium .service-number {
-          background: linear-gradient(135deg, rgba(59,158,255,.16), rgba(139,92,246,.12));
-          border: 1px solid rgba(88,156,255,.2);
-          box-shadow: inset 0 1px 0 rgba(255,255,255,.05);
+          color: #6FAFEF;
+          font-variant-numeric: tabular-nums;
+          letter-spacing: .12em;
         }
         .services-premium .service-arrow {
-          transition: transform .3s ease, color .3s ease;
+          transition: transform .25s ease, color .25s ease;
         }
-        .services-premium .service-card:hover .service-arrow { transform: translate(4px,-4px); color: #F0F6FF; }
+        .services-premium .service-card:hover .service-arrow {
+          transform: translate(3px, -3px);
+          color: #F0F6FF;
+        }
         @media (prefers-reduced-motion: reduce) {
           .services-premium .service-card,
           .services-premium .service-arrow { transition: none; }
         }
       `}</style>
-
-      <div
-        className="services-glow -top-24 -right-20 h-80 w-80"
-        style={{ background: "radial-gradient(circle, rgba(24,119,242,.24), transparent 68%)" }}
-      />
-      <div
-        className="services-glow -bottom-28 -left-20 h-96 w-96"
-        style={{ background: "radial-gradient(circle, rgba(139,92,246,.16), transparent 68%)" }}
-      />
-      <div
-        className="pointer-events-none absolute inset-x-0 top-0 h-px"
-        style={{ background: "linear-gradient(90deg, transparent, rgba(59,158,255,.22), rgba(139,92,246,.16), transparent)" }}
-      />
 
       <div className="relative mx-auto max-w-6xl">
         <motion.header
@@ -133,59 +93,52 @@ const Services = () => {
           {...reveal(0)}
         >
           <p
-            className="mb-5 text-[11px] font-semibold uppercase tracking-[0.24em]"
+            className="mb-5 text-[11px] font-semibold uppercase tracking-[0.2em]"
             style={{ color: "#65B4FF", fontFamily: "'Inter', sans-serif" }}
           >
             What I offer
           </p>
           <h2
-            className="text-4xl font-extrabold leading-[1.08] tracking-tight sm:text-5xl lg:text-6xl"
+            className="text-4xl font-bold leading-[1.08] tracking-tight sm:text-5xl lg:text-6xl"
             style={{ color: "#F0F6FF", fontFamily: "'Poppins', sans-serif" }}
           >
             Services for
-            <span
-              className="block bg-clip-text text-transparent"
-              style={{ backgroundImage: "linear-gradient(100deg, #55B5FF 5%, #398BFF 52%, #9B7BFF 100%)" }}
-            >
+            <span className="block" style={{ color: "#65AFFF" }}>
               your next idea.
             </span>
           </h2>
-          <div
-            className="mt-7 h-px w-24"
-            style={{ background: "linear-gradient(90deg, transparent, #3B9EFF, #8B5CF6, transparent)" }}
-          />
         </motion.header>
 
-        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:gap-6">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5">
           {services.map((service, index) => (
             <motion.article
               key={service.number}
-              className="service-card group flex min-h-[290px] flex-col rounded-[22px] p-7 sm:p-9"
-              initial={reduceMotion ? false : { opacity: 0, y: 42, scale: 0.975 }}
+              className="service-card group p-7 sm:p-8 lg:p-9"
+              initial={reduceMotion ? false : { opacity: 0, y: 34 }}
               animate={isInView
-                ? { opacity: 1, y: 0, scale: 1 }
-                : { opacity: 0, y: -24, scale: 0.985 }}
+                ? { opacity: 1, y: 0 }
+                : { opacity: 0, y: -18 }}
               transition={reduceMotion
                 ? { duration: 0 }
-                : { duration: 0.7, delay: isInView ? 0.12 + index * 0.09 : index * 0.035, ease }}
+                : { duration: 0.65, delay: isInView ? 0.1 + index * 0.08 : index * 0.03, ease }}
             >
-              <div className="mb-9 flex items-center justify-between">
+              <div className="mb-10 flex items-center justify-between">
                 <span
-                  className="text-[10px] font-semibold tracking-[0.2em]"
-                  style={{ color: "#78A8DE", fontFamily: "'Inter', sans-serif" }}
+                  className="text-xs font-medium"
+                  style={{ color: "#7898C8", fontFamily: "'Inter', sans-serif" }}
                 >
-                  {service.tag}
+                  SERVICE
                 </span>
                 <span
-                  className="service-number inline-flex h-10 w-10 items-center justify-center rounded-xl text-xs font-semibold tracking-wider"
-                  style={{ color: "#83C4FF", fontFamily: "'Inter', sans-serif" }}
+                  className="service-number text-xs font-semibold"
+                  style={{ fontFamily: "'Inter', sans-serif" }}
                 >
                   {service.number}
                 </span>
               </div>
 
               <h3
-                className="max-w-md text-xl font-semibold leading-snug tracking-tight sm:text-[1.55rem]"
+                className="max-w-md text-xl font-semibold leading-snug tracking-tight sm:text-[1.45rem]"
                 style={{ color: "#F0F6FF", fontFamily: "'Poppins', sans-serif" }}
               >
                 {service.title}
