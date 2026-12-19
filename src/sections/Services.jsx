@@ -5,8 +5,7 @@ import {
   FaCode,
   FaServer,
   FaLayerGroup,
-  FaArrowUpRightFromSquare,
-} from "react-icons/fa6";
+} from "react-icons/fa";
 
 const services = [
   {
