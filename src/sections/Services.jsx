@@ -122,21 +122,6 @@ const Services = () => {
                 ? { duration: 0 }
                 : { duration: 0.65, delay: isInView ? 0.1 + index * 0.08 : index * 0.03, ease }}
             >
-              <div className="mb-10 flex items-center justify-between">
-                <span
-                  className="text-xs font-medium"
-                  style={{ color: "#7898C8", fontFamily: "'Inter', sans-serif" }}
-                >
-                  SERVICE
-                </span>
-                <span
-                  className="service-number text-xs font-semibold"
-                  style={{ fontFamily: "'Inter', sans-serif" }}
-                >
-                  {service.number}
-                </span>
-              </div>
-
               <h3
                 className="max-w-md text-xl font-semibold leading-snug tracking-tight sm:text-[1.45rem]"
                 style={{ color: "#F0F6FF", fontFamily: "'Poppins', sans-serif" }}
