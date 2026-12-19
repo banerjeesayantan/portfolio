@@ -22,7 +22,7 @@ const services = [
   },
   {
     number: "04",
-    title: "Custom Software & Product Development",
+    title: "Custom Product Development",
     description:
       "Purpose-built software and digital products that turn your ideas and business requirements into working solutions.",
   },
@@ -65,7 +65,7 @@ const Services = () => (
         {services.map((service, index) => (
           <motion.article
             key={service.number}
-            className="group min-h-56 rounded-2xl p-6 transition-colors duration-300 sm:p-8"
+            className="group flex min-h-56 flex-col rounded-2xl p-6 transition-colors duration-300 sm:p-8"
             style={{ backgroundColor: "#0B1A34" }}
             whileHover={{ y: -4, backgroundColor: "#102344" }}
             initial={{ opacity: 0, y: 22 }}
@@ -95,6 +95,13 @@ const Services = () => (
             >
               {service.description}
             </p>
+            <a
+              href="#contact"
+              className="mt-auto inline-flex w-fit items-center gap-2 pt-7 text-sm font-semibold transition-colors duration-300 group-hover:text-white"
+              style={{ color: "#3B9EFF", fontFamily: "'Inter', sans-serif" }}
+            >
+              Discuss your project <span aria-hidden="true">↗</span>
+            </a>
           </motion.article>
         ))}
       </div>
