@@ -40,35 +40,6 @@ const Services = () => (
     className="relative isolate overflow-hidden px-5 py-20 sm:px-8 sm:py-24 lg:py-28"
     style={{ backgroundColor: "#4024C8", color: "#FFFFFF" }}
   >
-    <div className="pointer-events-none absolute inset-0 -z-10" aria-hidden="true">
-      <div
-        className="absolute inset-0"
-        style={{
-          background:
-            "radial-gradient(ellipse at 48% 68%, rgba(112,75,255,.58), transparent 60%)",
-        }}
-      />
-      <svg
-        className="absolute -right-28 top-16 h-[470px] w-[260px] opacity-80 sm:right-[2%] sm:top-12 sm:h-[540px]"
-        viewBox="0 0 260 540"
-        fill="none"
-      >
-        <path
-          d="M205 0C110 80 152 190 190 275C235 375 150 450 34 540"
-          stroke="white"
-          strokeWidth="3"
-          strokeLinecap="round"
-        />
-        <path
-          d="M90 260C128 205 195 205 211 248C231 302 173 333 135 308"
-          stroke="white"
-          strokeWidth="3"
-          strokeLinecap="round"
-          opacity=".72"
-        />
-      </svg>
-    </div>
-
     <div className="mx-auto max-w-6xl">
       <motion.header
         className="mx-auto max-w-[650px] text-center"
@@ -121,8 +92,9 @@ const Services = () => (
             initial={{ opacity: 0, y: 28 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.18 }}
+            whileHover={{ y: -5 }}
             transition={{
-              duration: 0.65,
+              duration: 0.7,
               delay: index * 0.1,
               ease: [0.22, 1, 0.36, 1],
             }}
