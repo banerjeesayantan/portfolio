@@ -1,10 +1,11 @@
-﻿import { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { FiX } from "react-icons/fi";
 
 const NAV_ITEMS = [
   "Home",
   "About",
+  "Services",
   "Skills",
   "Projects",
   "Experience",
@@ -34,9 +35,8 @@ const OverLaysMenu = ({ isOpen, onClose }) => {
           animate={{ clipPath: `circle(150% at ${origin})` }}
           exit={{ clipPath: `circle(0% at ${origin})` }}
           transition={{ duration: 0.7, ease: [0.4, 0, 0.2, 1] }}
-          style={{ backgroundColor: "rgba(2, 8, 23, 0.98)" }}  //Black if you need : rgba(0, 0, 0, 0.95)
+          style={{ backgroundColor: "rgba(2, 8, 23, 0.98)" }}
         >
-          {/* Close Button - fixed to top-right of viewport */}
           <button
             onClick={onClose}
             className="fixed top-6 right-6 text-white text-3xl focus:outline-none"
@@ -45,7 +45,6 @@ const OverLaysMenu = ({ isOpen, onClose }) => {
             <FiX />
           </button>
 
-          {/* Menu Items */}
           <ul className="space-y-6 text-center">
             {NAV_ITEMS.map((item, index) => (
               <motion.li
