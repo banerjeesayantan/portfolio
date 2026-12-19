@@ -3,6 +3,7 @@ import { useState }       from 'react';
 import Navbar             from "./components/navBar.jsx";
 import Home               from './sections/Home';
 import About              from './sections/About';
+import Services           from './sections/Services';
 import Skills             from './sections/Skills';
 import Projects           from './sections/Projects';
 import Experience         from './sections/Experience';
@@ -27,6 +28,7 @@ const App = () => {
           <Navbar />
           <Home />
           <About />
+          <Services />
           <Skills />
           <Projects />
           <Experience />
