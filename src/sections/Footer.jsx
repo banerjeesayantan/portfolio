@@ -382,6 +382,7 @@ const Footer = () => {
                   "About",
                   "Skills",
                   "Projects",
+                  "Services",
                   "Experience",
                   "Testimonials",
                   "Contact",
