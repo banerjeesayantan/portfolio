@@ -60,6 +60,7 @@ const Services = () => {
           position: relative;
           display: flex;
           flex-direction: column;
+          justify-content: space-between;
           height: 100%;
           min-height: 260px;
           overflow: hidden;
@@ -144,7 +145,7 @@ const Services = () => {
 
               <a
                 href="#contact"
-                className="mt-3 inline-flex w-fit items-center gap-3 pt-0 text-sm font-semibold"
+                className="mt-0 inline-flex w-fit items-center gap-3 pt-0 text-sm font-semibold"
                 style={{ color: "#65B4FF", fontFamily: "'Inter', sans-serif" }}
               >
                 Try Now <span className="service-arrow text-lg" aria-hidden="true">↗</span>
