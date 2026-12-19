@@ -1,10 +1,11 @@
 import { useState, useEffect } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { FiX, FiArrowUpRight } from "react-icons/fi";
+import { FiX } from "react-icons/fi";
 
 const NAV_ITEMS = [
   { label: "Home", href: "/#hero" },
   { label: "About", href: "/#about" },
+  { label: "Services", href: "/services" },
   { label: "Skills", href: "/#skills" },
   { label: "Projects", href: "/#projects" },
   { label: "Experience", href: "/#experience" },
@@ -64,20 +65,6 @@ const OverLaysMenu = ({ isOpen, onClose }) => {
                   </a>
                 </motion.li>
               ))}
-              <motion.li
-                initial={{ opacity: 0, y: 30 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0 }}
-                transition={{ delay: 0.53 }}
-              >
-                <a
-                  href="/services"
-                  onClick={onClose}
-                  className="inline-flex items-center gap-2 rounded-lg border border-[#3B9EFF]/40 bg-[#1877F2]/10 px-6 py-3 text-lg font-semibold text-[#A8C4F0] transition hover:border-[#3B9EFF] hover:bg-[#1877F2]/20 hover:text-white"
-                >
-                  Services <FiArrowUpRight />
-                </a>
-              </motion.li>
             </ul>
           </nav>
         </motion.div>
