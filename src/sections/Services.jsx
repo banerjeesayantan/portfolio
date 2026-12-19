@@ -110,34 +110,22 @@ const Services = () => (
         {services.map((service, index) => (
           <motion.article
             key={service.number}
-            className="relative flex min-h-[218px] flex-col justify-between rounded-[24px] p-6 shadow-[0_22px_55px_rgba(25,10,95,.22)] sm:min-h-[240px] sm:rounded-[26px] sm:p-7 lg:min-h-[250px] lg:p-8"
-            style={{
-              ...cardColors[service.tone],
-              zIndex: index === 1 ? 3 : 2,
-              rotate:
-                typeof window === "undefined" || window.innerWidth < 640
-                  ? "0deg"
-                  : index === 0
-                    ? "-5deg"
-                    : index === 2
-                      ? "5deg"
-                      : "0deg",
-              scale: index === 1 ? 1.035 : 1,
-              marginInline: index === 1 ? "-5px" : "0",
-            }}
+            className={`relative flex min-h-[218px] flex-col justify-between rounded-[24px] p-6 shadow-[0_22px_55px_rgba(25,10,95,.22)] sm:min-h-[240px] sm:rounded-[26px] sm:p-7 lg:min-h-[250px] lg:p-8 ${
+              index === 0
+                ? "sm:-rotate-[5deg]"
+                : index === 2
+                  ? "sm:rotate-[5deg]"
+                  : "sm:scale-[1.035]"
+            }`}
+            style={{ ...cardColors[service.tone], zIndex: index === 1 ? 3 : 2 }}
             initial={{ opacity: 0, y: 28 }}
-            whileInView={{
-              opacity: 1,
-              y: 0,
-              rotate: index === 0 ? -5 : index === 2 ? 5 : 0,
-            }}
+            whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.18 }}
             transition={{
               duration: 0.65,
               delay: index * 0.1,
               ease: [0.22, 1, 0.36, 1],
             }}
-            whileHover={{ y: -7, rotate: 0, scale: 1.045 }}
           >
             <div>
               <div className="mb-7 flex items-center justify-between gap-3">
