@@ -59,12 +59,6 @@ const Services = () => (
             </span>
           </h2>
         </div>
-        <p
-          className="text-sm font-medium leading-7 md:pb-2 md:text-base md:text-right"
-          style={{ color: "#F0F6FF", fontFamily: "'Inter', sans-serif" }}
-        >
-          What services I offer
-        </p>
       </motion.header>
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:gap-5">
