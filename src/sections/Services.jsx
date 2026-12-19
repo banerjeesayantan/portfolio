@@ -1,113 +1,104 @@
 import React from "react";
 import { motion } from "framer-motion";
 
-const serviceGroups = [
+const services = [
   {
     number: "01",
-    title: "Think",
-    subtitle: "AI & AUTOMATION",
+    label: "AI & AUTOMATION",
+    title: "AI Systems",
     description:
-      "AI agents, chatbots, voice assistants and knowledge systems that take repetitive work off your team's plate.",
+      "AI agents, chatbots, voice assistants and RAG knowledge systems that help your business work smarter.",
     tone: "lime",
   },
   {
     number: "02",
-    title: "Create",
-    subtitle: "WEB & PRODUCT DEVELOPMENT",
+    label: "WEB & PRODUCT DEVELOPMENT",
+    title: "Digital Products",
     description:
-      "Websites, mobile experiences and custom SaaS products shaped around your idea and the people who use it.",
-    tone: "light",
+      "Websites, mobile apps and custom SaaS products—from the first sketch to a polished experience.",
+    tone: "white",
   },
   {
     number: "03",
-    title: "Connect",
-    subtitle: "BACKEND & CLOUD ENGINEERING",
+    label: "BACKEND & CLOUD",
+    title: "Connected Systems",
     description:
-      "Secure APIs, thoughtful database architecture and reliable cloud infrastructure that keep everything running.",
-    tone: "blue",
+      "APIs, databases, integrations and cloud infrastructure built to keep your product secure and scalable.",
+    tone: "cyan",
   },
 ];
 
-const tones = {
-  lime: {
-    background: "#B7FF00",
-    color: "#17152A",
-  },
-  light: {
-    background: "#FFFFFF",
-    color: "#17152A",
-  },
-  blue: {
-    background: "#12B9E8",
-    color: "#101A35",
-  },
+const cardColors = {
+  lime: { background: "#B7FF00", color: "#19172B" },
+  white: { background: "#FFFFFF", color: "#19172B" },
+  cyan: { background: "#12B9E8", color: "#101A35" },
 };
 
 const Services = () => (
   <section
     id="services"
-    className="relative isolate overflow-hidden px-5 py-24 sm:px-8 sm:py-28"
-    style={{ background: "#4326C8", color: "#FFFFFF" }}
+    className="relative isolate overflow-hidden px-5 py-20 sm:px-8 sm:py-24 lg:py-28"
+    style={{ backgroundColor: "#4024C8", color: "#FFFFFF" }}
   >
     <div className="pointer-events-none absolute inset-0 -z-10" aria-hidden="true">
       <div
-        className="absolute inset-0 opacity-50"
+        className="absolute inset-0"
         style={{
           background:
-            "radial-gradient(ellipse at 50% 72%, rgba(120,82,255,.72) 0%, rgba(67,38,200,0) 58%)",
+            "radial-gradient(ellipse at 48% 68%, rgba(112,75,255,.58), transparent 60%)",
         }}
       />
       <svg
-        className="absolute -right-12 top-12 h-[560px] w-[280px] opacity-70 sm:right-[4%] sm:top-20"
-        viewBox="0 0 280 560"
+        className="absolute -right-28 top-16 h-[470px] w-[260px] opacity-80 sm:right-[2%] sm:top-12 sm:h-[540px]"
+        viewBox="0 0 260 540"
         fill="none"
       >
         <path
-          d="M220 0C110 90 165 205 205 300C250 408 145 460 38 560"
+          d="M205 0C110 80 152 190 190 275C235 375 150 450 34 540"
           stroke="white"
           strokeWidth="3"
           strokeLinecap="round"
         />
         <path
-          d="M120 260C165 205 230 220 236 270C242 320 190 342 150 320"
-          stroke="#B7FF00"
+          d="M90 260C128 205 195 205 211 248C231 302 173 333 135 308"
+          stroke="white"
           strokeWidth="3"
           strokeLinecap="round"
-          opacity=".8"
+          opacity=".72"
         />
       </svg>
     </div>
 
     <div className="mx-auto max-w-6xl">
-      <motion.div
-        className="mx-auto max-w-2xl text-center"
+      <motion.header
+        className="mx-auto max-w-[650px] text-center"
         initial={{ opacity: 0, y: 18 }}
         whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.35 }}
-        transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+        viewport={{ once: true, amount: 0.3 }}
+        transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
       >
-        <p className="text-[10px] font-medium uppercase tracking-[.28em] text-white/70 sm:text-xs">
-          WHAT I BUILD
+        <p className="text-[10px] font-medium uppercase tracking-[.24em] text-white/75 sm:text-xs">
+          WHAT TO BUILD
         </p>
         <h2
-          className="mx-auto mt-5 max-w-xl text-4xl font-semibold leading-[1.04] tracking-[-.045em] sm:text-5xl lg:text-[58px]"
-          style={{ fontFamily: "'Poppins', sans-serif" }}
+          className="mx-auto mt-4 max-w-[620px] text-[36px] font-semibold leading-[1.06] tracking-[-.04em] sm:text-[48px] lg:text-[58px]"
+          style={{ fontFamily: "Inter, sans-serif" }}
         >
-          A complete product.
-          <span className="block">Not just a piece of code.</span>
+          Then, let's create
+          <span className="block">something that works.</span>
         </h2>
-        <p className="mx-auto mt-5 max-w-lg text-sm leading-6 text-white/75 sm:text-base sm:leading-7">
-          From the first idea to a product people can use, I bring the right
-          technology, design and engineering together.
+        <p className="mx-auto mt-5 max-w-[510px] text-[13px] leading-[1.65] text-white/80 sm:text-[15px]">
+          From intelligent automation to complete digital products, I turn
+          business needs into useful, well-engineered technology.
         </p>
-      </motion.div>
+      </motion.header>
 
-      <div className="mx-auto mt-8 flex max-w-2xl flex-wrap items-center justify-center gap-2">
-        {["AI & Automation", "Web & Mobile", "Backend & Cloud", "SaaS Products"].map(
+      <div className="mx-auto mt-7 flex max-w-[650px] flex-wrap justify-center gap-2">
+        {["AI & Automation", "Web & Mobile", "Backend & Cloud", "Custom Software"].map(
           (item) => (
             <span
               key={item}
-              className="rounded-full border border-white/10 bg-white/[.08] px-4 py-2 text-[11px] text-white/90 backdrop-blur-sm sm:text-xs"
+              className="rounded-full border border-white/[.08] bg-white/[.09] px-4 py-2 text-[11px] font-medium text-white/90 sm:px-5 sm:text-xs"
             >
               {item}
             </span>
@@ -115,51 +106,59 @@ const Services = () => (
         )}
       </div>
 
-      <div className="relative mx-auto mt-12 grid max-w-5xl gap-4 sm:mt-16 sm:grid-cols-3 sm:items-center sm:gap-0">
-        {serviceGroups.map((service, index) => (
+      <div className="mx-auto mt-12 grid max-w-[980px] grid-cols-1 gap-4 sm:mt-16 sm:grid-cols-3 sm:items-center sm:gap-0">
+        {services.map((service, index) => (
           <motion.article
             key={service.number}
-            className="relative flex min-h-[230px] flex-col justify-between rounded-[26px] p-7 shadow-[0_24px_55px_rgba(24,10,100,.2)] sm:min-h-[250px] sm:p-8"
+            className="relative flex min-h-[218px] flex-col justify-between rounded-[24px] p-6 shadow-[0_22px_55px_rgba(25,10,95,.22)] sm:min-h-[240px] sm:rounded-[26px] sm:p-7 lg:min-h-[250px] lg:p-8"
             style={{
-              ...tones[service.tone],
+              ...cardColors[service.tone],
               zIndex: index === 1 ? 3 : 2,
-              rotate: index === 0 ? "-5deg" : index === 2 ? "5deg" : "0deg",
-              scale: index === 1 ? 1.04 : 1,
+              rotate:
+                typeof window === "undefined" || window.innerWidth < 640
+                  ? "0deg"
+                  : index === 0
+                    ? "-5deg"
+                    : index === 2
+                      ? "5deg"
+                      : "0deg",
+              scale: index === 1 ? 1.035 : 1,
+              marginInline: index === 1 ? "-5px" : "0",
             }}
-            initial={{ opacity: 0, y: 38, rotate: 0 }}
+            initial={{ opacity: 0, y: 28 }}
             whileInView={{
               opacity: 1,
               y: 0,
               rotate: index === 0 ? -5 : index === 2 ? 5 : 0,
             }}
-            viewport={{ once: true, amount: 0.2 }}
+            viewport={{ once: true, amount: 0.18 }}
             transition={{
-              duration: 0.7,
-              delay: index * 0.12,
+              duration: 0.65,
+              delay: index * 0.1,
               ease: [0.22, 1, 0.36, 1],
             }}
-            whileHover={{ y: -9, rotate: 0, scale: 1.05 }}
+            whileHover={{ y: -7, rotate: 0, scale: 1.045 }}
           >
             <div>
-              <div className="mb-8 flex items-center justify-between">
-                <span className="text-[10px] font-semibold tracking-[.2em] opacity-60">
-                  {service.subtitle}
+              <div className="mb-7 flex items-center justify-between gap-3">
+                <span className="text-[9px] font-semibold tracking-[.17em] opacity-60 sm:text-[10px]">
+                  {service.label}
                 </span>
-                <span className="text-xs font-medium opacity-55">
+                <span className="text-[11px] font-medium opacity-50">
                   {service.number}
                 </span>
               </div>
               <h3
-                className="text-3xl font-semibold tracking-[-.04em] sm:text-[34px]"
-                style={{ fontFamily: "'Poppins', sans-serif" }}
+                className="text-[27px] font-semibold leading-none tracking-[-.045em] sm:text-[30px] lg:text-[34px]"
+                style={{ fontFamily: "Inter, sans-serif" }}
               >
                 {service.title}
               </h3>
-              <p className="mt-3 max-w-[290px] text-sm leading-6 opacity-80">
+              <p className="mt-3 max-w-[290px] text-[13px] leading-[1.55] opacity-[.78] sm:text-sm">
                 {service.description}
               </p>
             </div>
-            <div className="mt-7 flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[.18em] opacity-55">
+            <div className="mt-6 flex items-center gap-2 text-[9px] font-semibold tracking-[.17em] opacity-50">
               <span className="h-px w-6" style={{ background: "currentColor" }} />
               {service.number} / 03
             </div>
