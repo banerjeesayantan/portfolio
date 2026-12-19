@@ -87,7 +87,7 @@ const Services = () => {
             I build AI-powered solutions, custom software, and scalable digital products that help businesses innovate, automate operations, and grow.
           </p>
           <a href="/#contact" className="mt-10 inline-flex min-h-12 items-center gap-3 rounded-lg bg-[#1877F2] px-6 py-3 text-sm font-semibold text-white shadow-[0_10px_35px_rgba(24,119,242,.2)] transition duration-300 hover:-translate-y-1 hover:bg-[#0D5BD1] hover:shadow-[0_14px_42px_rgba(24,119,242,.32)]">
-            Discuss your project <FiArrowUpRight size={17} />
+            Reach Out <FiArrowUpRight size={17} />
           </a>
         </motion.div>
         <motion.div
@@ -157,7 +157,7 @@ const Services = () => {
           Tell me what you want to create. We'll shape the requirements, choose the right approach, and turn your idea into a useful digital product.
         </p>
         <a href="/#contact" className="relative mt-8 inline-flex min-h-12 items-center gap-3 rounded-lg bg-[#1877F2] px-6 py-3 text-sm font-semibold text-white transition duration-300 hover:-translate-y-1 hover:bg-[#0D5BD1]">
-          Book a project discussion <FiArrowUpRight size={17} />
+          Reach Out <FiArrowUpRight size={17} />
         </a>
       </motion.section>
 
