@@ -322,12 +322,8 @@ const Footer = () => {
         <div className="cta-wrapper" ref={ctaRef}>
           <div className="cta-box">
             <h2 className="cta-heading">
-              Ready to get <span>started?</span>
+              Let's build something <span>meaningful.</span>
             </h2>
-            <p className="cta-sub">
-              Opportunities never wait. Those building the future already
-              started.
-            </p>
             <a href="#contact" className="cta-btn-primary">
               Let's Connect
               <svg
