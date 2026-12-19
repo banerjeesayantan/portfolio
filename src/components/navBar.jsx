@@ -10,13 +10,9 @@ const NavBar = () => {
   const lastScrollY = useRef(0);
   const timerId = useRef(null);
 
+  // Show navbar whenever the home/hero section is in view
   useEffect(() => {
     const homeSection = document.querySelector("#hero");
-    if (!homeSection) {
-      setForceVisible(true);
-      setVisible(true);
-      return undefined;
-    }
 
     const observer = new IntersectionObserver(
       ([entry]) => {
@@ -29,63 +25,85 @@ const NavBar = () => {
       },
       { threshold: 0.1 }
     );
-    observer.observe(homeSection);
-    return () => observer.disconnect();
+
+    if (homeSection) observer.observe(homeSection);
+
+    return () => {
+      observer.disconnect();
+    };
   }, []);
 
+  // Hide/show navbar on scroll with auto-hide after 3s on scroll up
   useEffect(() => {
     const handleScroll = () => {
-      if (forceVisible || menuOpen) {
+      if (forceVisible) {
         setVisible(true);
         return;
       }
-      const currentScrollY = window.scrollY;
+
+      const currentScrollY = window.scrollY; // fix: was windowScrollY
+
       if (currentScrollY > lastScrollY.current) {
+        // Scrolling down — hide navbar
         setVisible(false);
         if (timerId.current) clearTimeout(timerId.current);
       } else {
+        // Scrolling up — show navbar, then hide after 3s
         setVisible(true);
         if (timerId.current) clearTimeout(timerId.current);
-        timerId.current = setTimeout(() => setVisible(false), 3000);
+        timerId.current = setTimeout(() => { // fix: was `-` instead of `=`
+          setVisible(false);
+        }, 3000);
       }
+
       lastScrollY.current = currentScrollY;
     };
+
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => {
       window.removeEventListener("scroll", handleScroll);
       if (timerId.current) clearTimeout(timerId.current);
     };
-  }, [forceVisible, menuOpen]);
+  }, [forceVisible]);
 
   return (
     <>
       <nav
-        className={`fixed left-0 top-0 z-50 flex w-full items-center justify-between px-6 py-4 transition-transform duration-300 ${
-          visible || menuOpen ? "translate-y-0" : "-translate-y-full"
+        className={`fixed top-0 left-0 w-full flex items-center justify-between px-6 py-4 z-50 transition-transform duration-300 ${
+          visible ? "translate-y-0" : "-translate-y-full"
         }`}
       >
-        <a href="/#hero" className="flex items-center space-x-2" aria-label="Go to homepage">
-          <img src={Logo} alt="Sayantan Banerjee logo" className="h-12 w-auto object-contain" />
-        </a>
+        {/* Left - Logo */}
+        <div className="flex items-center space-x-2">
+          <img
+            src={Logo}
+            alt="Sayantan Banerjee logo"
+            className="h-12 w-auto object-contain"
+          />
+        </div>
+
+        {/* Center - Menu Button */}
         <div className="lg:absolute lg:left-1/2 lg:-translate-x-1/2">
           <button
             onClick={() => setMenuOpen(true)}
-            className="text-3xl text-white transition hover:text-[#3B9EFF] focus:outline-none"
-            aria-label="Open menu"
-            aria-expanded={menuOpen}
+            className="text-white text-3xl focus:outline-none"
+            aria-label="Open Menu"
           >
             <FiMenu />
           </button>
         </div>
+
+        {/* Right - Reach Out */}
         <div className="hidden lg:block">
           <a
-            href="/#contact"
-            className="rounded-lg bg-gradient-to-r from-[#1877F2] to-[#3B9EFF] px-5 py-2 font-medium text-white shadow-lg transition hover:-translate-y-0.5 hover:opacity-90"
+            href="#contact"
+            className="bg-linear-to-r from-pink-500 to-blue-500 text-white px-5 py-2 rounded-lg font-medium shadow-lg hover:opacity-90 transition-opacity duration-300"
           >
             Reach out
           </a>
         </div>
       </nav>
+
       <OverLaysMenu isOpen={menuOpen} onClose={() => setMenuOpen(false)} />
     </>
   );

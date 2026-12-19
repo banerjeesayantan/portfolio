@@ -328,7 +328,7 @@ const Footer = () => {
               Opportunities never wait. Those building the future already
               started.
             </p>
-            <a href="/#contact" className="cta-btn-primary">
+            <a href="#contact" className="cta-btn-primary">
               Let's Connect
               <svg
                 className="btn-arrow"
@@ -381,7 +381,7 @@ const Footer = () => {
                   "Contact",
                 ].map((item) => (
                   <li key={item}>
-                    <a href={`/#${item.toLowerCase() === "hero" ? "hero" : item.toLowerCase()}`}>{item}</a>
+                    <a href={`#${item.toLowerCase()}`}>{item}</a>
                   </li>
                 ))}
               </ul>
@@ -417,7 +417,7 @@ const Footer = () => {
         <div className="footer-bottom">
           <div className="footer-bottom-inner">
             <p className="footer-copyright">
-              © {new Date().getFullYear()} <span>Sayantan Banerjee</span>. All rights
+              © {new Date().getFullYear()} <span>Sayantan</span>. All rights
               reserved.
             </p>
 
