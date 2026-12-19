@@ -3,25 +3,21 @@ import { motion, useInView, useReducedMotion } from "framer-motion";
 
 const services = [
   {
-    number: "01",
     title: "AI Agents & Automation",
     description:
       "Intelligent agents and automation that handle repetitive tasks, support customers and streamline business workflows.",
   },
   {
-    number: "02",
     title: "Web & Mobile Development",
     description:
       "Modern websites, full-stack applications and mobile experiences designed around your users and business goals.",
   },
   {
-    number: "03",
     title: "Backend, API & Cloud Engineering",
     description:
       "Secure, scalable backend systems, APIs and cloud infrastructure built for reliable performance.",
   },
   {
-    number: "04",
     title: "Custom Product Development",
     description:
       "Purpose-built software and digital products that turn your ideas and business requirements into working solutions.",
@@ -54,7 +50,7 @@ const Services = () => {
     >
       <style>{`
         .services-premium .service-grid {
-          grid-auto-rows: minmax(280px, 1fr);
+          grid-auto-rows: minmax(250px, 1fr);
         }
         .services-premium .service-card {
           position: relative;
@@ -62,7 +58,7 @@ const Services = () => {
           flex-direction: column;
           justify-content: flex-start;
           height: 100%;
-          min-height: 280px;
+          min-height: 250px;
           overflow: hidden;
           border: 1px solid rgba(120, 164, 226, .16);
           border-radius: 18px;
@@ -73,23 +69,6 @@ const Services = () => {
           transform: translateY(-5px);
           border-color: rgba(92, 169, 255, .52);
           box-shadow: 0 18px 42px rgba(0, 0, 0, .16), 0 0 24px rgba(24,119,242,.06);
-        }
-        .services-premium .service-index {
-          color: #6FAFEF;
-          font-size: 11px;
-          font-weight: 600;
-          letter-spacing: .16em;
-          font-variant-numeric: tabular-nums;
-        }
-        .services-premium .service-index-line {
-          width: 28px;
-          height: 1px;
-          background: rgba(101, 180, 255, .55);
-        }
-        .services-premium .service-number {
-          color: #6FAFEF;
-          font-variant-numeric: tabular-nums;
-          letter-spacing: .12em;
         }
         .services-premium .service-arrow {
           transition: transform .25s ease, color .25s ease;
@@ -129,8 +108,8 @@ const Services = () => {
         <div className="service-grid grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5">
           {services.map((service, index) => (
             <motion.article
-              key={service.number}
-              className="service-card group p-7 sm:p-8 lg:p-9"
+              key={service.title}
+              className="service-card group p-6 sm:p-7 lg:p-8"
               initial={reduceMotion ? false : { opacity: 0, y: 34 }}
               animate={isInView
                 ? { opacity: 1, y: 0 }
@@ -139,10 +118,6 @@ const Services = () => {
                 ? { duration: 0 }
                 : { duration: 0.65, delay: isInView ? 0.1 + index * 0.08 : index * 0.03, ease }}
             >
-              <div className="service-index mb-6 flex items-center gap-3">
-                <span>{service.number}</span>
-                <span className="service-index-line" aria-hidden="true" />
-              </div>
               <h3
                 className="max-w-md text-xl font-semibold leading-snug tracking-tight sm:text-[1.45rem]"
                 style={{ color: "#F0F6FF", fontFamily: "'Poppins', sans-serif" }}
@@ -158,7 +133,7 @@ const Services = () => {
 
               <a
                 href="#contact"
-                className="mt-auto inline-flex w-fit items-center gap-3 pt-7 text-sm font-semibold"
+                className="mt-auto inline-flex w-fit items-center gap-3 pt-6 text-sm font-semibold"
                 style={{ color: "#65B4FF", fontFamily: "'Inter', sans-serif" }}
               >
                 Try Now <span className="service-arrow text-lg" aria-hidden="true">↗</span>
