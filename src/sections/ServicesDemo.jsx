@@ -1,57 +1,90 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { FiArrowDownRight, FiArrowUpRight, FiCode, FiCpu, FiDatabase, FiLayers, FiMenu, FiX } from "react-icons/fi";
+import { FiArrowDownRight, FiArrowUpRight, FiCode, FiCpu, FiDatabase, FiLayers, FiMenu, FiX, FiZap, FiCheck, FiActivity } from "react-icons/fi";
+import Logo from "../assets/Logo.png";
 
 const services = [
   {
     number: "01",
-    title: "AI Agents &\nBusiness Automation",
-    description: "AI agent development, chatbots, voice assistants, RAG systems, AI integrations, and intelligent workflow automation for businesses.",
+    title: "AI Agents & Business Automation",
+    description: "Move beyond basic chatbots. I build AI agents that understand your business context, work with your tools, retrieve trusted knowledge, and take useful action.",
     tags: ["AI agents", "RAG systems", "Voice assistants", "Workflow automation"],
     icon: FiCpu,
     visual: "agent",
-    note: "From repetitive tasks to intelligent workflows."
+    outcome: "Less manual work. Faster decisions. Better customer experiences."
   },
   {
     number: "02",
-    title: "Web, Mobile &\nCustom Software",
-    description: "Custom website development, full-stack web applications, SaaS platforms, Android and iOS apps, and tailored business software.",
-    tags: ["Web applications", "SaaS platforms", "Mobile apps", "Custom software"],
+    title: "Web, Mobile & Custom Software",
+    description: "From a high-converting website to a complete SaaS platform, I design and develop software around the way your customers and team actually work.",
+    tags: ["Business websites", "Full-stack apps", "SaaS platforms", "Android & iOS"],
     icon: FiCode,
     visual: "product",
-    note: "Digital products built around real user needs."
+    outcome: "A product that feels clear, works smoothly, and is ready to grow."
   },
   {
     number: "03",
-    title: "Backend, API &\nCloud Engineering",
-    description: "Scalable backend development, database architecture, API integrations, cloud infrastructure, deployment, and application performance optimization.",
-    tags: ["Backend systems", "API integrations", "Cloud infrastructure", "Performance"],
+    title: "Backend, API & Cloud Engineering",
+    description: "Build a dependable foundation for your product with secure APIs, thoughtful database design, cloud infrastructure, and performance-focused engineering.",
+    tags: ["Backend systems", "API integrations", "Database design", "Cloud & deployment"],
     icon: FiDatabase,
-    visual: "cloud",
-    note: "Reliable foundations that scale with your product."
+    visual: "backend",
+    outcome: "Systems that stay reliable as usage and complexity increase."
   },
   {
     number: "04",
-    title: "Custom Product\nDevelopment",
-    description: "Have a unique idea or business challenge? I'll help transform your requirements into a tailored digital product, from initial concept and planning to development and launch.",
-    tags: ["Product strategy", "Prototyping", "End-to-end build", "Launch"],
+    title: "Custom Product Development",
+    description: "Have an idea that does not fit an off-the-shelf tool? I can take it from problem definition and product planning through prototyping, development, and launch.",
+    tags: ["Product planning", "UX & prototyping", "End-to-end build", "Launch support"],
     icon: FiLayers,
-    visual: "blueprint",
-    note: "A clear path from idea to a working product."
+    visual: "product-build",
+    outcome: "Your idea, turned into a practical product with a clear path forward."
   }
 ];
 
-function Visual({ type, Icon }) {
+function ProductVisual({ type }) {
+  if (type === "agent") return (
+    <div className="product-visual agent-visual" aria-hidden="true">
+      <div className="visual-topbar"><span className="window-dots">● ● ●</span><span>AGENT WORKFLOW</span><span className="live-state"><i /> LIVE</span></div>
+      <div className="agent-flow">
+        <div className="flow-node"><FiZap /><b>Incoming request</b><small>Customer message</small></div>
+        <span className="flow-connector" />
+        <div className="flow-node active-node"><FiCpu /><b>AI agent</b><small>Understand · Decide</small></div>
+        <span className="flow-connector" />
+        <div className="flow-branches"><div className="flow-node mini-node"><FiDatabase /><b>Knowledge</b><small>Retrieve context</small></div><div className="flow-node mini-node"><FiActivity /><b>Take action</b><small>Use connected tools</small></div></div>
+      </div>
+      <div className="visual-foot"><span><i /> Grounded response</span><span>Human handoff ready</span></div>
+    </div>
+  );
+  if (type === "product") return (
+    <div className="product-visual product-visual-ui" aria-hidden="true">
+      <div className="visual-topbar"><span className="window-dots">● ● ●</span><span>PRODUCT OVERVIEW</span><span>↗</span></div>
+      <div className="mock-app">
+        <div className="mock-sidebar"><b>◈</b><i /><i /><i /><i /></div>
+        <div className="mock-main"><div className="mock-heading"><span /><b /><em /></div><div className="mock-stats"><i /><i /><i /></div><div className="mock-chart"><div /><div /><div /><div /><div /><div /><div /><div /></div><div className="mock-bottom"><i /><i /></div></div>
+      </div>
+      <div className="visual-foot"><span>Thoughtful UX</span><span>Responsive by design</span></div>
+    </div>
+  );
+  if (type === "backend") return (
+    <div className="product-visual backend-visual" aria-hidden="true">
+      <div className="visual-topbar"><span className="window-dots">● ● ●</span><span>SYSTEM ARCHITECTURE</span><span>v1.0</span></div>
+      <div className="architecture">
+        <div className="arch-client">WEB / MOBILE CLIENT</div><div className="arch-line" /><div className="arch-api"><b>API GATEWAY</b><small>Auth · Validation · Rate limits</small></div><div className="arch-split"><div className="arch-service">APPLICATION<br />SERVICES</div><div className="arch-service">BACKGROUND<br />JOBS</div><div className="arch-service">INTEGRATIONS</div></div><div className="arch-line short" /><div className="arch-data"><span>DATABASE</span><span>CACHE</span><span>STORAGE</span></div>
+      </div>
+      <div className="visual-foot"><span><i /> Secure by design</span><span>Built to scale</span></div>
+    </div>
+  );
   return (
-    <div className={`service-visual visual-${type}`} aria-hidden="true">
-      <div className="visual-orbit orbit-one" />
-      <div className="visual-orbit orbit-two" />
-      <div className="visual-grid" />
-      <div className="visual-core"><Icon size={30} strokeWidth={1.4} /></div>
-      <span className="visual-chip chip-a">{type === "agent" ? "THINK" : type === "product" ? "BUILD" : type === "cloud" ? "SCALE" : "IDEATE"}</span>
-      <span className="visual-chip chip-b">{type === "agent" ? "ACT" : type === "product" ? "SHIP" : type === "cloud" ? "SECURE" : "LAUNCH"}</span>
-      <span className="visual-line line-a" />
-      <span className="visual-line line-b" />
+    <div className="product-visual roadmap-visual" aria-hidden="true">
+      <div className="visual-topbar"><span className="window-dots">● ● ●</span><span>PRODUCT ROADMAP</span><span>01 — 04</span></div>
+      <div className="roadmap">
+        <div className="roadmap-step done"><b>01</b><span><strong>Discover</strong><small>Problem & goals</small></span><FiCheck /></div>
+        <div className="roadmap-step done"><b>02</b><span><strong>Define</strong><small>Scope & experience</small></span><FiCheck /></div>
+        <div className="roadmap-step current"><b>03</b><span><strong>Build</strong><small>Design & engineering</small></span><em>IN PROGRESS</em></div>
+        <div className="roadmap-step"><b>04</b><span><strong>Launch</strong><small>Test & iterate</small></span></div>
+      </div>
+      <div className="visual-foot"><span>One clear process</span><span>From idea to launch</span></div>
     </div>
   );
 }
@@ -59,28 +92,22 @@ function Visual({ type, Icon }) {
 export default function ServicesDemo() {
   const [menuOpen, setMenuOpen] = useState(false);
   const reduceMotion = useReducedMotion();
-
-  useEffect(() => {
-    document.body.classList.add("services-demo-body");
-    return () => document.body.classList.remove("services-demo-body");
-  }, []);
-
   const reveal = reduceMotion
     ? { initial: false, whileInView: { opacity: 1, y: 0 } }
-    : { initial: { opacity: 0, y: 52 }, whileInView: { opacity: 1, y: 0 }, viewport: { once: true, amount: 0.18 }, transition: { duration: 0.75, ease: [0.22, 1, 0.36, 1] } };
+    : { initial: { opacity: 0, y: 34 }, whileInView: { opacity: 1, y: 0 }, viewport: { once: true, amount: 0.16 }, transition: { duration: 0.65, ease: [0.22, 1, 0.36, 1] } };
 
   return (
     <main className="services-demo">
       <header className="services-nav">
-        <a className="services-brand" href="/" aria-label="Back to portfolio"><span className="brand-mark">S</span><span> SAYANTAN<span className="brand-dot">.</span></span></a>
-        <span className="nav-context">INDEPENDENT DEVELOPER · AI SYSTEMS</span>
-        <button className="menu-trigger" onClick={() => setMenuOpen(true)} aria-label="Open navigation"><span>MENU</span><FiMenu size={19} /></button>
+        <a className="services-brand" href="/" aria-label="Back to portfolio"><img src={Logo} alt="Sayantan Banerjee" /></a>
+        <span className="nav-context">INDEPENDENT DEVELOPER <i /> AI & SOFTWARE</span>
+        <button className="menu-trigger" onClick={() => setMenuOpen(true)} aria-label="Open navigation"><span>MENU</span><FiMenu /></button>
       </header>
 
       <AnimatePresence>
         {menuOpen && (
-          <motion.div className="menu-overlay" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: .25 }}>
-            <button className="menu-close" onClick={() => setMenuOpen(false)} aria-label="Close navigation"><FiX size={25} /></button>
+          <motion.div className="menu-overlay" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
+            <button className="menu-close" onClick={() => setMenuOpen(false)} aria-label="Close navigation"><FiX /></button>
             <div className="menu-content">
               <span className="eyebrow">NAVIGATION</span>
               <a href="/" onClick={() => setMenuOpen(false)}>Portfolio <FiArrowUpRight /></a>
@@ -93,51 +120,59 @@ export default function ServicesDemo() {
 
       <section className="services-hero">
         <div className="hero-glow" />
-        <motion.div className="hero-copy" initial={reduceMotion ? false : { opacity: 0, y: 28 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .8, ease: "easeOut" }}>
-          <span className="eyebrow"><i /> WHAT I DO</span>
-          <h1>Ideas into<br /><span>intelligent</span> products.</h1>
-          <p className="hero-description">I build AI-powered solutions, custom software, and scalable digital products that help businesses innovate, automate operations, and grow.</p>
-          <a className="hero-link" href="#services-list">Explore services <FiArrowDownRight /></a>
+        <motion.div className="hero-copy" initial={reduceMotion ? false : { opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7 }}>
+          <span className="eyebrow"><i /> SERVICES & CAPABILITIES</span>
+          <h1>Build what<br />moves your<br /><span>business forward.</span></h1>
+          <p className="hero-description">I turn complex ideas and business problems into useful AI systems, thoughtful software, and dependable digital products.</p>
+          <div className="hero-actions"><a className="hero-primary" href="#services-list">Explore services <FiArrowDownRight /></a><a className="hero-secondary" href="/#contact">Let's talk <FiArrowUpRight /></a></div>
+          <div className="hero-proof"><span><i /> Strategy through delivery</span><span>AI · SOFTWARE · ENGINEERING</span></div>
         </motion.div>
-        <motion.div className="hero-art" initial={reduceMotion ? false : { opacity: 0, scale: .9, rotate: -5 }} animate={{ opacity: 1, scale: 1, rotate: 0 }} transition={{ duration: 1, delay: .15 }}>
-          <div className="art-ring ring-outer" /><div className="art-ring ring-inner" />
-          <div className="art-center"><span>SB</span><small>BUILD / SCALE</small></div>
-          <span className="art-node node-one">AI</span><span className="art-node node-two">API</span><span className="art-node node-three">UX</span>
-          <div className="art-caption">ENGINEERING<br />THAT MOVES IDEAS FORWARD</div>
+        <motion.div className="hero-product" initial={reduceMotion ? false : { opacity: 0, x: 26 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.8, delay: 0.12 }}>
+          <div className="hero-product-label"><span>HOW I WORK</span><span>01 / 03</span></div>
+          <div className="hero-product-title">From a real problem<br />to a working solution.</div>
+          <div className="hero-process">
+            <div className="process-item"><span className="process-icon"><FiActivity /></span><span><b>Understand</b><small>Your users, goals & constraints</small></span><em>01</em></div>
+            <div className="process-line" />
+            <div className="process-item"><span className="process-icon"><FiLayers /></span><span><b>Design & engineer</b><small>The right system for the job</small></span><em>02</em></div>
+            <div className="process-line" />
+            <div className="process-item"><span className="process-icon"><FiZap /></span><span><b>Ship & improve</b><small>Launch, measure & iterate</small></span><em>03</em></div>
+          </div>
+          <div className="hero-product-footer"><span>BUILT AROUND YOUR BUSINESS</span><span className="hero-pulse"><i /> AVAILABLE FOR PROJECTS</span></div>
         </motion.div>
-        <div className="hero-bottom"><span>01 — 04</span><span>SCROLL TO EXPLORE</span><span>EST. FOR WHAT'S NEXT</span></div>
+        <div className="hero-bottom"><span>01 — 04 / SERVICES</span><span>SCROLL TO EXPLORE ↓</span></div>
       </section>
 
       <section className="services-intro" id="services-list">
-        <div><span className="eyebrow">CAPABILITIES</span><h2>Built to solve.<br /><span>Designed to scale.</span></h2></div>
-        <p>From a focused automation to a complete digital product, I bring the engineering and product thinking needed to move from challenge to solution.</p>
+        <div><span className="eyebrow">WHAT I CAN HELP YOU BUILD</span><h2>Four ways to<br /><span>move forward.</span></h2></div>
+        <p>Choose a focused service or bring me a bigger challenge. Each engagement starts with understanding what you need, then building the simplest solution that delivers real value.</p>
       </section>
 
       <section className="services-list">
         {services.map((service, index) => {
           const Icon = service.icon;
           return (
-            <motion.article className={`service-row service-row-${index + 1}`} key={service.number} {...reveal}>
+            <motion.article className="service-row" key={service.number} {...reveal}>
               <div className="service-meta"><span>{service.number}</span><span className="meta-rule" /><span>0{index + 1} / 04</span></div>
               <div className="service-copy">
-                <div className="service-title-line"><span className="service-icon"><Icon size={19} /></span><span className="service-kicker">SERVICE / {service.number}</span></div>
-                <h3>{service.title.split("\n").map((line) => <span key={line}>{line}</span>)}</h3>
+                <div className="service-title-line"><span className="service-icon"><Icon /></span><span className="service-kicker">SERVICE / {service.number}</span></div>
+                <h3>{service.title}</h3>
                 <p>{service.description}</p>
                 <div className="service-tags">{service.tags.map(tag => <span key={tag}>{tag}</span>)}</div>
-                <div className="service-bottom"><span>{service.note}</span><a href="/#contact" aria-label={`Book a conversation about ${service.title.replace("\n", " ")}`}>Have an idea? Let's build it together. <FiArrowUpRight /></a></div>
+                <div className="service-outcome"><span className="outcome-mark"><FiCheck /></span><span>{service.outcome}</span></div>
+                <a className="service-link" href="/#contact">Discuss a project <FiArrowUpRight /></a>
               </div>
-              <Visual type={service.visual} Icon={Icon} />
+              <ProductVisual type={service.visual} />
             </motion.article>
           );
         })}
       </section>
 
       <motion.section className="services-cta" {...reveal}>
-        <span className="eyebrow"><i /> YOUR NEXT MOVE</span>
-        <h2>Have an idea?<br /><span>Let's make it real.</span></h2>
-        <p>Tell me what you're trying to build. We'll turn the problem into a practical plan and a product that works.</p>
+        <span className="eyebrow"><i /> HAVE A PROJECT IN MIND?</span>
+        <h2>Let's turn the<br /><span>idea into impact.</span></h2>
+        <p>Tell me what you're trying to solve or build. We'll map out the right approach and take it from there.</p>
         <a className="cta-button" href="/#contact">Book a conversation <FiArrowUpRight /></a>
-        <span className="cta-index">SAYANTAN BANERJEE · SERVICES</span>
+        <span className="cta-index">SAYANTAN BANERJEE <i /> SERVICES</span>
       </motion.section>
 
       <footer className="services-footer"><a href="/">SAYANTAN<span>.</span></a><span>AI SYSTEMS · SOFTWARE · ENGINEERING</span><a href="/#contact">LET'S TALK ↗</a></footer>
