@@ -100,7 +100,7 @@ const Services = () => (
               className="mt-auto inline-flex w-fit items-center gap-2 pt-7 text-sm font-semibold transition-colors duration-300 group-hover:text-white"
               style={{ color: "#3B9EFF", fontFamily: "'Inter', sans-serif" }}
             >
-              Try Now ! <span aria-hidden="true">↗</span>
+              Try Now <span aria-hidden="true">↗</span>
             </a>
           </motion.article>
         ))}
