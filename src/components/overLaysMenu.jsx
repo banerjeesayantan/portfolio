@@ -1,15 +1,15 @@
-﻿import { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { FiX } from "react-icons/fi";
+import { FiX, FiArrowUpRight } from "react-icons/fi";
 
 const NAV_ITEMS = [
-  "Home",
-  "About",
-  "Skills",
-  "Projects",
-  "Experience",
-  "Testimonials",
-  "Contact",
+  { label: "Home", href: "/#hero" },
+  { label: "About", href: "/#about" },
+  { label: "Skills", href: "/#skills" },
+  { label: "Projects", href: "/#projects" },
+  { label: "Experience", href: "/#experience" },
+  { label: "Testimonials", href: "/#testimonials" },
+  { label: "Contact", href: "/#contact" },
 ];
 
 const OverLaysMenu = ({ isOpen, onClose }) => {
@@ -29,43 +29,57 @@ const OverLaysMenu = ({ isOpen, onClose }) => {
     <AnimatePresence>
       {isOpen && (
         <motion.div
-          className="fixed inset-0 flex items-center justify-center z-50"
+          className="fixed inset-0 z-[60] flex items-center justify-center"
           initial={{ clipPath: `circle(0% at ${origin})` }}
           animate={{ clipPath: `circle(150% at ${origin})` }}
           exit={{ clipPath: `circle(0% at ${origin})` }}
           transition={{ duration: 0.7, ease: [0.4, 0, 0.2, 1] }}
-          style={{ backgroundColor: "rgba(2, 8, 23, 0.98)" }}  //Black if you need : rgba(0, 0, 0, 0.95)
+          style={{ backgroundColor: "rgba(2, 8, 23, 0.98)" }}
         >
-          {/* Close Button - fixed to top-right of viewport */}
           <button
             onClick={onClose}
-            className="fixed top-6 right-6 text-white text-3xl focus:outline-none"
-            aria-label="Close Menu"
+            className="fixed right-6 top-6 text-3xl text-white transition hover:text-[#3B9EFF]"
+            aria-label="Close menu"
           >
             <FiX />
           </button>
 
-          {/* Menu Items */}
-          <ul className="space-y-6 text-center">
-            {NAV_ITEMS.map((item, index) => (
+          <nav aria-label="Main navigation">
+            <ul className="space-y-5 text-center sm:space-y-6">
+              {NAV_ITEMS.map((item, index) => (
+                <motion.li
+                  key={item.label}
+                  initial={{ opacity: 0, y: 30 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ delay: 0.05 + index * 0.06 }}
+                  className="text-2xl font-medium text-white sm:text-3xl"
+                >
+                  <a
+                    href={item.href}
+                    onClick={onClose}
+                    className="transition hover:text-[#3B9EFF]"
+                  >
+                    {item.label}
+                  </a>
+                </motion.li>
+              ))}
               <motion.li
-                key={item}
                 initial={{ opacity: 0, y: 30 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0 }}
-                transition={{ delay: 0.05 + index * 0.07 }}
-                className="text-white text-2xl"
+                transition={{ delay: 0.53 }}
               >
                 <a
-                  href={item === "Home" ? "#hero" : `#${item.toLowerCase()}`}
+                  href="/services"
                   onClick={onClose}
-                  className="hover:text-gray-300 transition"
+                  className="inline-flex items-center gap-2 rounded-lg border border-[#3B9EFF]/40 bg-[#1877F2]/10 px-6 py-3 text-lg font-semibold text-[#A8C4F0] transition hover:border-[#3B9EFF] hover:bg-[#1877F2]/20 hover:text-white"
                 >
-                  {item}
+                  Services <FiArrowUpRight />
                 </a>
               </motion.li>
-            ))}
-          </ul>
+            </ul>
+          </nav>
         </motion.div>
       )}
     </AnimatePresence>
