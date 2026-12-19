@@ -76,6 +76,15 @@ const Footer = () => {
           background: linear-gradient(90deg, transparent, rgba(24,119,242,0.45) 50%, transparent);
         }
 
+        .cta-eyebrow {
+          font-family: 'Inter', sans-serif;
+          font-size: 0.75rem;
+          font-weight: 600;
+          letter-spacing: 0.14em;
+          color: #7898C8;
+          margin: 0 auto 0.85rem;
+        }
+
         .cta-heading {
           font-family: 'Poppins', sans-serif;
           font-weight: 700;
@@ -83,7 +92,7 @@ const Footer = () => {
           color: #F0F6FF;
           line-height: 1.25;
           margin: 0 auto 0.9rem;
-          max-width: 640px;
+          max-width: 100%;
         }
 
         .cta-heading span {
@@ -321,6 +330,7 @@ const Footer = () => {
         {/* ── CTA BOX ── */}
         <div className="cta-wrapper" ref={ctaRef}>
           <div className="cta-box">
+            <p className="cta-eyebrow">HAVE A PROJECT IN MIND?</p>
             <h2 className="cta-heading">
               Let's build something <span>meaningful.</span>
             </h2>
