@@ -10,6 +10,7 @@ const NAV_ITEMS = [
   "Projects",
   "Experience",
   "Testimonials",
+  "FAQ",
   "Contact",
 ];
 
