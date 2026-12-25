@@ -43,14 +43,14 @@ const FAQ = () => {
   return (
     <section
       id="faq"
-      className="relative isolate overflow-hidden bg-[#060F23] px-5 py-20 sm:px-6 sm:py-28"
+      className="faq-page-enter relative isolate overflow-hidden bg-[#060F23] px-5 py-20 sm:px-6 sm:py-28"
     >
       <div
         aria-hidden="true"
         className="pointer-events-none absolute left-1/2 top-10 -z-10 h-80 w-80 -translate-x-1/2 rounded-full bg-blue-500/[0.07] blur-[120px]"
       />
 
-      <div className="mx-auto w-full max-w-3xl">
+      <style>{`\n        @keyframes faqFadeUp { from { opacity: 0; transform: translate3d(0, 18px, 0); } to { opacity: 1; transform: translate3d(0, 0, 0); } }\n        @keyframes faqAnswerIn { from { opacity: 0; transform: translate3d(0, 8px, 0); } to { opacity: 1; transform: translate3d(0, 0, 0); } }\n        .faq-page-enter header { animation: faqFadeUp 650ms cubic-bezier(.2,.7,.2,1) both; }\n        .faq-page-enter .faq-card-enter { animation: faqFadeUp 600ms cubic-bezier(.2,.7,.2,1) both; animation-delay: var(--faq-delay, 0ms); }\n        .faq-page-enter .faq-answer-enter[data-state="open"] { animation: faqAnswerIn 260ms ease-out both; }\n        @media (prefers-reduced-motion: reduce) { .faq-page-enter header, .faq-page-enter .faq-card-enter, .faq-page-enter .faq-answer-enter[data-state="open"] { animation: none !important; } }\n      `}</style>\n      <div className="mx-auto w-full max-w-3xl">
         <header className="mb-10 text-center sm:mb-14">
           <h2 className="text-3xl font-semibold tracking-tight text-white sm:text-5xl">
             Frequently Asked Questions
@@ -75,7 +75,7 @@ const FAQ = () => {
               <AccordionItem
                 key={itemValue}
                 value={itemValue}
-                className="rounded-xl border border-white/[0.09] bg-white/[0.025] px-4 transition-colors duration-200 hover:border-blue-400/25 hover:bg-white/[0.04] data-[state=open]:border-blue-400/35 data-[state=open]:bg-[#0B1931] sm:px-6"
+                className="faq-card-enter rounded-xl border border-white/[0.09] bg-white/[0.025] px-4 transition-colors duration-200 hover:border-blue-400/25 hover:bg-white/[0.04] data-[state=open]:border-blue-400/35 data-[state=open]:bg-[#0B1931] sm:px-6"\n                style={{ "--faq-delay": `${index * 65}ms` }}
               >
                 <AccordionTrigger>
                   <span className="flex min-w-0 items-center gap-4">
