@@ -75,7 +75,8 @@ const FAQ = () => {
               <AccordionItem
                 key={itemValue}
                 value={itemValue}
-                className="faq-card-enter rounded-xl border border-white/[0.09] bg-white/[0.025] px-4 transition-colors duration-200 hover:border-blue-400/25 hover:bg-white/[0.04] data-[state=open]:border-blue-400/35 data-[state=open]:bg-[#0B1931] sm:px-6"\n                style={{ "--faq-delay": `${index * 65}ms` }}
+                className="faq-card-enter rounded-xl border border-white/[0.09] bg-white/[0.025] px-4 transition-colors duration-200 hover:border-blue-400/25 hover:bg-white/[0.04] data-[state=open]:border-blue-400/35 data-[state=open]:bg-[#0B1931] sm:px-6"
+                style={{ "--faq-delay": `${index * 65}ms` }}
               >
                 <AccordionTrigger>
                   <span className="flex min-w-0 items-center gap-4">
