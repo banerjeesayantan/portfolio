@@ -28,7 +28,7 @@ const ease = [0.22, 1, 0.36, 1];
 
 const Services = () => {
   const sectionRef = useRef(null);
-  const isInView = useInView(sectionRef, { amount: 0.12, once: false });
+  const isInView = useInView(sectionRef, { amount: 0.12, once: true });
   const reduceMotion = useReducedMotion();
 
   const reveal = (delay = 0) => ({
