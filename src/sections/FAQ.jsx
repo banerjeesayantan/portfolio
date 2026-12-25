@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   Accordion,
   AccordionContent,
@@ -39,6 +39,32 @@ const FAQS = [
 
 const FAQ = () => {
   const [openItem, setOpenItem] = useState("");
+  const [hasEntered, setHasEntered] = useState(false);
+  const sectionRef = useRef(null);
+
+  useEffect(() => {
+    const section = sectionRef.current;
+    if (!section) return;
+
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    if (reduceMotion.matches) {
+      setHasEntered(true);
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setHasEntered(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.08, rootMargin: "0px 0px -5% 0px" }
+    );
+
+    observer.observe(section);
+    return () => observer.disconnect();
+  }, []);
 
   return (
     <section
@@ -95,7 +121,7 @@ const FAQ = () => {
                   </span>
                 </AccordionTrigger>
 
-                <AccordionContent className="pl-12 pr-2">
+                <AccordionContent className="faq-answer-enter pl-12 pr-2">
                   <div className="border-t border-white/[0.08] pt-4">
                     {item.answer}
                   </div>
