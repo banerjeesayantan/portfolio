@@ -8,6 +8,7 @@ import Skills             from './sections/Skills';
 import Projects           from './sections/Projects';
 import Experience         from './sections/Experience';
 import Testimonials       from './sections/Testimonials';
+import FAQ                from './sections/FAQ';
 import Contact            from './sections/Contact';
 import Footer             from './sections/Footer';
 import CustomerCursor     from './components/customerCursor';
@@ -33,6 +34,7 @@ const App = () => {
           <Projects />
           <Experience />
           <Testimonials />
+          <FAQ />
           <Contact />
           <Footer/>
         </div>
