@@ -50,7 +50,15 @@ const FAQ = () => {
         className="pointer-events-none absolute left-1/2 top-10 -z-10 h-80 w-80 -translate-x-1/2 rounded-full bg-blue-500/[0.07] blur-[120px]"
       />
 
-      <style>{`\n        @keyframes faqFadeUp { from { opacity: 0; transform: translate3d(0, 18px, 0); } to { opacity: 1; transform: translate3d(0, 0, 0); } }\n        @keyframes faqAnswerIn { from { opacity: 0; transform: translate3d(0, 8px, 0); } to { opacity: 1; transform: translate3d(0, 0, 0); } }\n        .faq-page-enter header { animation: faqFadeUp 650ms cubic-bezier(.2,.7,.2,1) both; }\n        .faq-page-enter .faq-card-enter { animation: faqFadeUp 600ms cubic-bezier(.2,.7,.2,1) both; animation-delay: var(--faq-delay, 0ms); }\n        .faq-page-enter .faq-answer-enter[data-state="open"] { animation: faqAnswerIn 260ms ease-out both; }\n        @media (prefers-reduced-motion: reduce) { .faq-page-enter header, .faq-page-enter .faq-card-enter, .faq-page-enter .faq-answer-enter[data-state="open"] { animation: none !important; } }\n      `}</style>\n      <div className="mx-auto w-full max-w-3xl">
+      <style>{`
+        @keyframes faqFadeUp { from { opacity: 0; transform: translate3d(0, 18px, 0); } to { opacity: 1; transform: translate3d(0, 0, 0); } }
+        @keyframes faqAnswerIn { from { opacity: 0; transform: translate3d(0, 8px, 0); } to { opacity: 1; transform: translate3d(0, 0, 0); } }
+        .faq-page-enter header { animation: faqFadeUp 650ms cubic-bezier(.2,.7,.2,1) both; }
+        .faq-page-enter .faq-card-enter { animation: faqFadeUp 600ms cubic-bezier(.2,.7,.2,1) both; animation-delay: var(--faq-delay, 0ms); }
+        .faq-page-enter .faq-answer-enter[data-state="open"] { animation: faqAnswerIn 260ms ease-out both; }
+        @media (prefers-reduced-motion: reduce) { .faq-page-enter header, .faq-page-enter .faq-card-enter, .faq-page-enter .faq-answer-enter[data-state="open"] { animation: none !important; } }
+      `}</style>
+      <div className="mx-auto w-full max-w-3xl">
         <header className="mb-10 text-center sm:mb-14">
           <h2 className="text-3xl font-semibold tracking-tight text-white sm:text-5xl">
             Frequently Asked Questions
