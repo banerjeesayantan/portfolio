@@ -3,32 +3,32 @@ import { FiChevronDown } from "react-icons/fi";
 
 const FAQS = [
   {
-    question: "What kind of work can I help with?",
-    answer: "I work on AI-powered applications, agentic workflows, web and custom software, backend systems, APIs, and cloud-connected products. If you have a concrete problem to solve, share the context and we can assess the right approach.",
+    question: "What services do you provide?",
+    answer: "I build AI agents, intelligent automation systems, custom software, SaaS platforms, web and mobile applications, and scalable backend solutions tailored to business needs.",
   },
   {
-    question: "Can you build a custom AI agent or automate a business workflow?",
-    answer: "Yes. I can help design and build AI agents and workflow automation around a defined use case, including integrations with APIs, data sources, and existing tools. The scope depends on the problem, required reliability, and the systems involved.",
+    question: "How long does project delivery take?",
+    answer: "Timelines depend on project scope, complexity, and requirements. Urgent delivery may be available at an additional cost, subject to availability and technical feasibility.",
   },
   {
-    question: "Do you take on freelance or contract projects?",
-    answer: "Yes. I'm open to suitable freelance, contract, and product-development work. Use the contact form below to describe the goal, expected scope, and any important constraints.",
+    question: "Do you only work with your preferred technology stack?",
+    answer: "No. I adapt to your existing technology stack or recommend the right technologies based on performance, scalability, security, and project requirements.",
   },
   {
-    question: "Can you work with an existing product or codebase?",
-    answer: "Yes. I can review an existing application, understand its architecture, investigate issues, and help implement improvements or new capabilities. Access to the relevant code and a clear description of the problem help establish the scope.",
+    question: "How do you turn an idea into a finished product?",
+    answer: "I follow a structured process covering discovery, planning, architecture, design, development, testing, deployment, and handover, with clear communication throughout.",
   },
   {
-    question: "How does a project usually start?",
-    answer: "We start with the problem and the outcome you need. From there, we clarify requirements, constraints, integrations, and priorities before agreeing on a practical scope and next steps.",
+    question: "Do you work with existing applications and international clients?",
+    answer: "Yes. I collaborate remotely worldwide and help improve existing applications through new features, AI integrations, performance optimization, and technical improvements.",
   },
   {
-    question: "Do you work remotely with teams in other countries?",
-    answer: "I'm open to remote collaboration across locations. Share your time zone, communication expectations, and project details in your message so we can check whether the working arrangement is a good fit.",
+    question: "What is your refund policy?",
+    answer: "Payments are non-refundable once the agreed project is completed and delivered. If exceptional circumstances, such as serious health issues, prevent me from completing the work, I'll arrange a fair refund for the uncompleted portion.",
   },
   {
-    question: "What should I include in my enquiry?",
-    answer: "A short description of the problem, what you want to achieve, the type of help you need, any relevant deadline, and links or technical context you can share. You don't need a complete specification to start the conversation.",
+    question: "Why should you choose me?",
+    answer: "I combine engineering quality, practical problem-solving, and business understanding to build secure, maintainable, and scalable solutions, with transparent communication and a focus on delivering real value.",
   },
 ];
 
@@ -40,10 +40,9 @@ const FAQ = () => {
       <div className="pointer-events-none absolute left-1/2 top-24 h-72 w-72 -translate-x-1/2 rounded-full bg-blue-500/10 blur-[120px]" />
       <div className="relative mx-auto w-full max-w-4xl">
         <div className="mb-12 text-center">
-          <p className="mb-3 text-xs font-medium uppercase tracking-[0.22em] text-[#3B9EFF]">A few things worth knowing</p>
           <h2 className="text-3xl font-semibold tracking-tight text-white sm:text-5xl">Frequently Asked Questions</h2>
           <p className="mx-auto mt-4 max-w-2xl text-sm leading-7 text-slate-400 sm:text-base">
-            Helpful details about working together, the kinds of problems I take on, and how to get started.
+            Have questions about working together? Here are the answers to help you get started.
           </p>
         </div>
 
@@ -60,7 +59,10 @@ const FAQ = () => {
                   onClick={() => setOpenIndex(isOpen ? -1 : index)}
                   className="flex w-full items-center justify-between gap-6 py-5 text-left text-base font-medium text-white transition-colors hover:text-[#7DBBFF] sm:py-6 sm:text-lg"
                 >
-                  <span>{item.question}</span>
+                  <span className="flex min-w-0 items-start gap-3">
+                    <span className="shrink-0 text-sm font-semibold tabular-nums text-[#3B9EFF]">{String(index + 1).padStart(2, "0")}.</span>
+                    <span>{item.question}</span>
+                  </span>
                   <FiChevronDown
                     aria-hidden="true"
                     className={`h-5 w-5 shrink-0 text-[#3B9EFF] transition-transform duration-300 ${isOpen ? "rotate-180" : ""}`}
@@ -69,7 +71,7 @@ const FAQ = () => {
                 <div
                   id={answerId}
                   hidden={!isOpen}
-                  className="max-w-3xl pb-6 pr-8 text-sm leading-7 text-slate-400 sm:text-[15px]"
+                  className="max-w-3xl pb-6 pl-9 pr-8 text-sm leading-7 text-slate-400 sm:text-[15px]"
                 >
                   {item.answer}
                 </div>
