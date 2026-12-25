@@ -111,7 +111,7 @@ export function AccordionContent({ className = "", children }) {
       aria-labelledby={item.triggerId}
       hidden={!item.isOpen}
       data-state={item.isOpen ? "open" : "closed"}
-      className={`overflow-hidden pb-5 text-sm leading-7 text-slate-400 sm:pb-6 sm:text-[15px] ${className}`}
+      className={`faq-answer-enter overflow-hidden pb-5 text-sm leading-7 text-slate-400 sm:pb-6 sm:text-[15px] ${className}`}
     >
       {children}
     </div>
